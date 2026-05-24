@@ -100,7 +100,7 @@ router.post('/:id/apply', authMiddleware, upload.single('resume'), async (req, r
         applicant: applicantId,
         name,
         coverLetter,
-        resume: req.file ? req.file.filename : null,
+        resume: req.file ? req.file.filename : (req.body.resume || null),
       });
 
       await application.save();

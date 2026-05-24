@@ -18,6 +18,8 @@ const ShowJob = () => {
     coverLetter: '',
     resume: null
   });
+  const [savedResume, setSavedResume] = useState(null);
+  const [useSavedResume, setUseSavedResume] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [notificationOpen, setNotificationOpen] = useState(false);
   const user = getSession('user');
@@ -94,14 +96,37 @@ const ShowJob = () => {
     }
   };
 
-  const handleApply = () => {
-    if (!user || hasApplied) return;
+  const handleApply = async () => {
+    if (!user) return;
+    if (job.applyMethod === 'external' && job.externalApplyUrl) {
+      window.open(job.externalApplyUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    if (hasApplied) return;
+
+    // Fetch user profile to get the latest resume
+    try {
+      const token = getSession('token');
+      const response = await axios.get(`${import.meta.env.VITE_API_URL}/profile/${user.username}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (response.data && response.data.resume) {
+        setSavedResume(response.data.resume);
+        setUseSavedResume(true);
+      } else {
+        setSavedResume(null);
+        setUseSavedResume(false);
+      }
+    } catch (err) {
+      console.error('Failed to load user resume:', err);
+    }
+
     setApplicationData(prev => ({ ...prev, name: user.name || '' }));
     setShowApplicationModal(true);
   };
 
   const submitApplication = async () => {
-    if (!applicationData.name || !applicationData.resume) {
+    if (!applicationData.name || (!useSavedResume && !applicationData.resume)) {
       showToast.error('Please fill all required fields');
       return;
     }
@@ -111,7 +136,13 @@ const ShowJob = () => {
       const formData = new FormData();
       formData.append('name', applicationData.name);
       formData.append('coverLetter', applicationData.coverLetter);
-      formData.append('resume', applicationData.resume);
+      
+      if (useSavedResume && savedResume) {
+        // Pass the filename string
+        formData.append('resume', savedResume.filename);
+      } else {
+        formData.append('resume', applicationData.resume);
+      }
 
       const token = getSession('token');
       const response = await axios.post(`${import.meta.env.VITE_API_URL}/jobs/${id}/apply`, formData, {
@@ -162,7 +193,7 @@ const ShowJob = () => {
       <div className="min-h-screen bg-black text-white flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-2xl font-bold mb-4">Job Not Found</h2>
-          <p className="text-gray-400">The job you're looking for doesn't exist.</p>
+          <p className="text-white/50">The job you're looking for doesn't exist.</p>
         </div>
       </div>
     );
@@ -170,12 +201,12 @@ const ShowJob = () => {
 
   return (
     <div className="min-h-screen bg-black text-white">
-      <div className={`h-32 sm:h-48 lg:h-64 bg-gradient-to-r from-blue-600 to-purple-600 relative ${notificationOpen ? '-z-10' : ''}`}>
+      <div className={`h-32 sm:h-48 lg:h-64 bg-gradient-to-r from-purple-600 to-purple-600 relative ${notificationOpen ? '-z-10' : ''}`}>
         <div className="absolute inset-0 bg-black bg-opacity-40"></div>
         <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 lg:bottom-6 lg:left-6">
           <div className="flex items-center space-x-2">
             <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400" />
-            <span className="text-neutral-300 text-sm sm:text-base">Location</span>
+            <span className="text-white/60 text-sm sm:text-base">Location</span>
           </div>
           <span className="text-white text-base sm:text-lg">{job.location}</span>
         </div>
@@ -184,7 +215,7 @@ const ShowJob = () => {
       <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-4 sm:py-6 lg:py-8">
         <button
           onClick={() => navigate('/open-roles')}
-          className="flex items-center space-x-2 text-neutral-400 hover:text-white mb-6 transition-colors"
+          className="flex items-center space-x-2 text-white/50 hover:text-white mb-6 transition-colors"
         >
           <ArrowLeft size={16} className="sm:w-5 sm:h-5" />
           <span className="text-sm sm:text-base">Back to Open Roles</span>
@@ -196,7 +227,7 @@ const ShowJob = () => {
           </div>
           <div>
             <div className="flex items-center space-x-2 mb-1">
-              <span className="text-neutral-500 text-xs sm:text-sm">{job.company}</span>
+              <span className="text-white/40 text-xs sm:text-sm">{job.company}</span>
               <Star className="w-3 h-3 sm:w-4 sm:h-4 text-blue-400 fill-current" />
             </div>
             <h1 className="text-lg sm:text-xl lg:text-2xl font-bold text-white">{job.title}</h1>
@@ -205,12 +236,12 @@ const ShowJob = () => {
 
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-4 sm:mb-6 lg:mb-8">
           <div className="flex flex-wrap gap-2 sm:gap-3">
-            <span className="px-2 sm:px-3 py-1 bg-neutral-800 text-neutral-300 rounded-full text-xs sm:text-sm">{job.type}</span>
+            <span className="px-2 sm:px-3 py-1 bg-white/10 text-white/60 rounded-full text-xs sm:text-sm">{job.type}</span>
             {job.salary && (
-              <span className="px-2 sm:px-3 py-1 bg-neutral-800 text-neutral-300 rounded-full text-xs sm:text-sm">{job.salary}</span>
+              <span className="px-2 sm:px-3 py-1 bg-white/10 text-white/60 rounded-full text-xs sm:text-sm">{job.salary}</span>
             )}
             {job.skillsRequired?.slice(0, 3).map((skill, index) => (
-              <span key={index} className="px-2 sm:px-3 py-1 bg-neutral-800 text-neutral-300 rounded-full text-xs sm:text-sm">{skill}</span>
+              <span key={index} className="px-2 sm:px-3 py-1 bg-white/10 text-white/60 rounded-full text-xs sm:text-sm">{skill}</span>
             ))}
           </div>
           <div className="flex space-x-3 sm:space-x-4">
@@ -219,63 +250,65 @@ const ShowJob = () => {
               className={`px-4 sm:px-6 py-2 rounded-lg border transition-colors text-sm sm:text-base ${
                 isSaved 
                   ? 'bg-white text-black border-white' 
-                  : 'bg-neutral-800 text-white border-neutral-700 hover:bg-neutral-700'
+                  : 'bg-white/10 text-white border-white/15 hover:bg-white/15'
               }`}
             >
               {isSaved ? 'Saved' : 'Save'}
             </button>
             <button 
               onClick={handleApply}
-              disabled={hasApplied}
+              disabled={hasApplied && job.applyMethod !== 'external'}
               className={`px-4 sm:px-6 py-2 rounded-lg transition-colors text-sm sm:text-base ${
-                hasApplied 
+                hasApplied && job.applyMethod !== 'external'
                   ? 'bg-green-600 text-white cursor-not-allowed' 
-                  : 'bg-white text-black hover:bg-neutral-200'
+                  : 'bg-white text-black hover:bg-white/90'
               }`}
             >
-              {hasApplied ? 'Applied' : 'Easy Apply'}
+              {job.applyMethod === 'external' 
+                ? 'Apply Externally' 
+                : (hasApplied ? 'Applied' : 'Easy Apply')}
             </button>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
           <div className="lg:col-span-2">
-            <div className="space-y-4 sm:space-y-6 text-neutral-300 leading-relaxed">
+            <div className="space-y-4 sm:space-y-6 text-white/60 leading-relaxed">
               <div>
                 <h3 className="text-white font-semibold mb-3 sm:mb-4 text-base sm:text-lg">What you'll do</h3>
                 <p className="whitespace-pre-line text-sm sm:text-base">{job.whatYouDo}</p>
               </div>
 
-              <div className="pt-4 sm:pt-6 border-t border-neutral-800">
+              <div className="pt-4 sm:pt-6 border-t border-white/10">
                 <h3 className="text-white font-semibold mb-3 sm:mb-4 text-base sm:text-lg">What you're good at</h3>
                 <p className="whitespace-pre-line text-sm sm:text-base">{job.whatYouGoodAt}</p>
               </div>
 
-              <div className="pt-4 sm:pt-6 border-t border-neutral-800">
+              <div className="pt-4 sm:pt-6 border-t border-white/10">
                 <h3 className="text-white font-semibold mb-3 sm:mb-4 text-base sm:text-lg">About you</h3>
                 <p className="whitespace-pre-line text-sm sm:text-base">{job.aboutYou}</p>
               </div>
 
               {job.description && (
-                <div className="pt-4 sm:pt-6 border-t border-neutral-800">
+                <div className="pt-4 sm:pt-6 border-t border-white/10">
                   <h3 className="text-white font-semibold mb-3 sm:mb-4 text-base sm:text-lg">Additional Details</h3>
                   <p className="whitespace-pre-line text-sm sm:text-base">{job.description}</p>
                 </div>
               )}
 
               {job.perks && (
-                <div className="pt-4 sm:pt-6 border-t border-neutral-800">
+                <div className="pt-4 sm:pt-6 border-t border-white/10">
                   <h3 className="text-white font-semibold mb-3 sm:mb-4 text-base sm:text-lg">Perks & Benefits</h3>
                   <p className="whitespace-pre-line text-sm sm:text-base">{job.perks}</p>
                 </div>
               )}
 
               {job.skillsRequired && job.skillsRequired.length > 0 && (
-                <div className="pt-4 sm:pt-6 border-t border-neutral-800">
+                <div className="pt-4 sm:pt-6 border-t border-white/10">
                   <h3 className="text-white font-semibold mb-3 sm:mb-4 text-base sm:text-lg">Required Skills</h3>
                   <div className="flex flex-wrap gap-2">
                     {job.skillsRequired.map((skill, index) => (
-                      <span key={index} className="px-2 sm:px-3 py-1 bg-neutral-800 text-neutral-300 rounded-full text-xs sm:text-sm">
+                      <span key={index} className="px-2 sm:px-3 py-1 bg-white/10 text-white/60 rounded-full text-xs sm:text-sm">
                         {skill}
                       </span>
                     ))}
@@ -287,85 +320,85 @@ const ShowJob = () => {
 
           <div className="lg:col-span-1">
             <div className="space-y-4 sm:space-y-6">
-              <div className="bg-neutral-900 rounded-lg p-4 sm:p-6">
+              <div className="bg-white/5 rounded-lg p-4 sm:p-6">
                 
                 <div className="space-y-2 sm:space-y-3 mb-4 sm:mb-6">
                   <div className="flex items-center space-x-3">
                     <div className={`w-6 h-6 sm:w-8 sm:h-8 ${matchResults.salary ? 'bg-green-500' : 'bg-red-500'} rounded-full flex items-center justify-center`}>
                       {matchResults.salary ? <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-white" /> : <XCircle className="w-4 h-4 sm:w-5 sm:h-5 text-white" />}
                     </div>
-                    <span className="text-neutral-300 text-sm sm:text-base">Salary</span>
+                    <span className="text-white/60 text-sm sm:text-base">Salary</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <div className={`w-8 h-8 ${matchResults.category ? 'bg-green-500' : 'bg-red-500'} rounded-full flex items-center justify-center`}>
                       {matchResults.category ? <CheckCircle className="w-5 h-5 text-white" /> : <XCircle className="w-5 h-5 text-white" />}
                     </div>
-                    <span className="text-neutral-300">Category</span>
+                    <span className="text-white/60">Category</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <div className={`w-8 h-8 ${matchResults.english ? 'bg-green-500' : 'bg-red-500'} rounded-full flex items-center justify-center`}>
                       {matchResults.english ? <CheckCircle className="w-5 h-5 text-white" /> : <XCircle className="w-5 h-5 text-white" />}
                     </div>
-                    <span className="text-neutral-300">English</span>
+                    <span className="text-white/60">English</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <div className={`w-8 h-8 ${matchResults.location ? 'bg-green-500' : 'bg-red-500'} rounded-full flex items-center justify-center`}>
                       {matchResults.location ? <CheckCircle className="w-5 h-5 text-white" /> : <XCircle className="w-5 h-5 text-white" />}
                     </div>
-                    <span className="text-neutral-300">Location</span>
+                    <span className="text-white/60">Location</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <div className={`w-8 h-8 ${matchResults.experience ? 'bg-green-500' : 'bg-red-500'} rounded-full flex items-center justify-center`}>
                       {matchResults.experience ? <CheckCircle className="w-5 h-5 text-white" /> : <XCircle className="w-5 h-5 text-white" />}
                     </div>
-                    <span className="text-neutral-300">Experience</span>
+                    <span className="text-white/60">Experience</span>
                   </div>
                 </div>
 
-                <div className="pt-6 border-t border-neutral-800">
-                  <h3 className="text-neutral-500 text-sm mb-4 flex items-center space-x-2">
-                    <div className="w-4 h-4 bg-neutral-700 rounded"></div>
+                <div className="pt-6 border-t border-white/10">
+                  <h3 className="text-white/40 text-sm mb-4 flex items-center space-x-2">
+                    <div className="w-4 h-4 bg-white/15 rounded"></div>
                     <span>Similar jobs</span>
                   </h3>
 
                   <div className="space-y-3">
-                    <div className="p-3 bg-black rounded-lg border border-neutral-800">
+                    <div className="p-3 bg-white/5 rounded-lg border border-white/10">
                       <div className="flex items-center space-x-3 mb-2">
-                        <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
                           <span className="text-white text-sm font-bold">T</span>
                         </div>
                         <div>
                           <div className="text-white font-medium">Senior Full Stack Developer</div>
-                          <div className="text-neutral-500 text-sm">TechCorp Solutions</div>
+                          <div className="text-white/40 text-sm">TechCorp Solutions</div>
                         </div>
                       </div>
-                      <div className="text-neutral-300 font-medium text-sm">₹12,00,000 - ₹18,00,000</div>
+                      <div className="text-white/60 font-medium text-sm">₹12,00,000 - ₹18,00,000</div>
                     </div>
 
-                    <div className="p-3 bg-black rounded-lg border border-neutral-800">
+                    <div className="p-3 bg-white/5 rounded-lg border border-white/10">
                       <div className="flex items-center space-x-3 mb-2">
                         <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
                           <span className="text-white text-sm font-bold">I</span>
                         </div>
                         <div>
                           <div className="text-white font-medium">Mobile App Developer</div>
-                          <div className="text-neutral-500 text-sm">InnovateLabs</div>
+                          <div className="text-white/40 text-sm">InnovateLabs</div>
                         </div>
                       </div>
-                      <div className="text-neutral-300 font-medium text-sm">₹8,00,000 - ₹14,00,000</div>
+                      <div className="text-white/60 font-medium text-sm">₹8,00,000 - ₹14,00,000</div>
                     </div>
 
-                    <div className="p-3 bg-black rounded-lg border border-neutral-800">
+                    <div className="p-3 bg-white/5 rounded-lg border border-white/10">
                       <div className="flex items-center space-x-3 mb-2">
                         <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
                           <span className="text-white text-sm font-bold">D</span>
                         </div>
                         <div>
                           <div className="text-white font-medium">Data Scientist</div>
-                          <div className="text-neutral-500 text-sm">DataDriven Inc</div>
+                          <div className="text-white/40 text-sm">DataDriven Inc</div>
                         </div>
                       </div>
-                      <div className="text-neutral-300 font-medium text-sm">₹12,00,000 - ₹20,00,000</div>
+                      <div className="text-white/60 font-medium text-sm">₹12,00,000 - ₹20,00,000</div>
                     </div>
                   </div>
                 </div>
@@ -376,13 +409,13 @@ const ShowJob = () => {
       </div>
       {showApplicationModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-black border border-white rounded-lg w-full max-w-md max-h-[90vh] overflow-y-auto">
+          <div className="bg-white/5 border border-white/15 rounded-lg w-full max-w-md max-h-[90vh] overflow-y-auto">
             <div className="p-4 sm:p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg sm:text-xl font-bold text-white">Apply for {job?.title}</h2>
                 <button
                   onClick={() => setShowApplicationModal(false)}
-                  className="text-neutral-400 hover:text-white text-xl"
+                  className="text-white/50 hover:text-white text-xl"
                 >
                   ×
                 </button>
@@ -395,20 +428,53 @@ const ShowJob = () => {
                     type="text"
                     value={applicationData.name}
                     onChange={(e) => setApplicationData(prev => ({ ...prev, name: e.target.value }))}
-                    className="w-full px-3 py-2 bg-neutral-800 border border-neutral-600 rounded text-white focus:border-white focus:outline-none"
+                    className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded text-white focus:border-white focus:outline-none"
                     placeholder="Enter your full name"
                   />
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-white mb-2">Resume/CV *</label>
-                  <input
-                    type="file"
-                    accept=".pdf,.doc,.docx"
-                    onChange={(e) => setApplicationData(prev => ({ ...prev, resume: e.target.files[0] }))}
-                    className="w-full px-3 py-2 bg-neutral-800 border border-neutral-600 rounded text-white focus:border-white focus:outline-none file:mr-4 file:py-1 file:px-2 file:rounded file:border-0 file:bg-white file:text-black"
-                  />
-                  <p className="text-xs text-neutral-400 mt-1">PDF, DOC, or DOCX files only</p>
+                  {savedResume ? (
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3 p-3 bg-white/5 border border-white/10 rounded-xl">
+                        <input
+                          type="checkbox"
+                          id="useSavedResumeCheckbox"
+                          checked={useSavedResume}
+                          onChange={(e) => setUseSavedResume(e.target.checked)}
+                          className="w-4 h-4 rounded border-white/20 bg-white/10 text-violet-600 focus:ring-0 focus:ring-offset-0"
+                        />
+                        <label htmlFor="useSavedResumeCheckbox" className="flex-1 text-sm text-white/80 cursor-pointer">
+                          Use saved resume: <span className="font-semibold text-violet-400">{savedResume.originalName || 'Saved Resume'}</span>
+                        </label>
+                      </div>
+
+                      {!useSavedResume && (
+                        <div className="space-y-2">
+                          <input
+                            type="file"
+                            accept=".pdf,.doc,.docx"
+                            onChange={(e) => setApplicationData(prev => ({ ...prev, resume: e.target.files[0] }))}
+                            className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded text-white focus:border-white focus:outline-none file:mr-4 file:py-1 file:px-2 file:rounded file:border-0 file:bg-white file:text-black"
+                          />
+                          <p className="text-xs text-white/50">PDF, DOC, or DOCX files only</p>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      <input
+                        type="file"
+                        accept=".pdf,.doc,.docx"
+                        onChange={(e) => setApplicationData(prev => ({ ...prev, resume: e.target.files[0] }))}
+                        className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded text-white focus:border-white focus:outline-none file:mr-4 file:py-1 file:px-2 file:rounded file:border-0 file:bg-white file:text-black"
+                      />
+                      <p className="text-xs text-white/50">
+                        PDF, DOC, or DOCX files only. <span className="text-violet-400 font-medium">Tip: Save a resume in Profile Settings for 1-click applications!</span>
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 <div>
@@ -416,7 +482,7 @@ const ShowJob = () => {
                   <textarea
                     value={applicationData.coverLetter}
                     onChange={(e) => setApplicationData(prev => ({ ...prev, coverLetter: e.target.value }))}
-                    className="w-full px-3 py-2 bg-neutral-800 border border-neutral-600 rounded text-white focus:border-white focus:outline-none h-24 resize-none"
+                    className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded text-white focus:border-white focus:outline-none h-24 resize-none"
                     placeholder="Why are you interested in this position?"
                   />
                 </div>
@@ -425,14 +491,14 @@ const ShowJob = () => {
               <div className="flex gap-3 mt-6">
                 <button
                   onClick={() => setShowApplicationModal(false)}
-                  className="flex-1 px-4 py-2 bg-neutral-800 text-white rounded hover:bg-neutral-700 transition-colors"
+                  className="flex-1 px-4 py-2 bg-white/10 text-white rounded hover:bg-white/15 transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={submitApplication}
                   disabled={isSubmitting}
-                  className="flex-1 px-4 py-2 bg-white text-black rounded hover:bg-neutral-200 transition-colors disabled:opacity-50"
+                  className="flex-1 px-4 py-2 bg-white text-black rounded hover:bg-white/90 transition-colors disabled:opacity-50"
                 >
                   {isSubmitting ? 'Submitting...' : 'Submit Application'}
                 </button>

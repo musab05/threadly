@@ -26,6 +26,9 @@ import SearchUsers from './SearchUsers';
 import AnalyticsDashboard from '../components/AnalyticsDashboard';
 import PersonalizedFeed from '../components/PersonalizedFeed';
 import PredictiveAnalytics from '../components/PredictiveAnalytics';
+import SkillGapAnalyzer from './SkillGapAnalyzer';
+import SalaryInsights from './SalaryInsights';
+import CareerTimeline from './CareerTimeline';
 
 export default function Home() {
   const [posts, setPosts] = useState([]);
@@ -84,6 +87,9 @@ export default function Home() {
             <Route path="/my-jobs" element={<MyJobs />} />
             <Route path="/search-users" element={<SearchUsers />} />
             <Route path="/personalized-feed" element={<PersonalizedFeed />} />
+            <Route path="/skill-gap" element={<SkillGapAnalyzer />} />
+            <Route path="/salary-insights" element={<SalaryInsights />} />
+            <Route path="/career-timeline/:username" element={<CareerTimeline />} />
           </Routes>
         </div>
       </main>

@@ -6,6 +6,7 @@ import {
 } from 'react-router-dom';
 import SignIn from './pages/SignIn';
 import SignUp from './pages/SignUp';
+import ForgotPassword from './pages/ForgotPassword';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import ProtectedRoute from './ProtectedRoute';
@@ -26,6 +27,7 @@ const App = () => {
 
         <Route path="/signin" element={<SignIn />} />
         <Route path="/signup" element={<SignUp />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
 
         <Route path="/sign" element={<Navigate to="/signin" />} />
         <Route path="*" element={<NotFound />} />

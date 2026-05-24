@@ -30,6 +30,12 @@ const userSchema = new Schema(
       required: true,
       minlength: 6,
     },
+    resetPasswordOtp: {
+      type: String,
+    },
+    resetPasswordExpires: {
+      type: Date,
+    },
 
 
     accountType: {
@@ -164,6 +170,16 @@ const userSchema = new Schema(
     ],
 
 
+    milestones: [
+      {
+        title: String,
+        description: String,
+        date: { type: Date, default: Date.now },
+        icon: { type: String, default: 'star' },
+        color: { type: String, default: '#ec4899' },
+      },
+    ],
+
     socialLinks: {
       linkedin: String,
       github: String,
@@ -180,6 +196,13 @@ const userSchema = new Schema(
     isVerified: {
       type: Boolean,
       default: false,
+    },
+
+    resume: {
+      url: String,
+      filename: String,
+      originalName: String,
+      uploadedAt: { type: Date, default: Date.now }
     },
   },
   { timestamps: true }

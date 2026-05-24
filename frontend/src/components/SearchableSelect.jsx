@@ -143,7 +143,7 @@ const SearchableSelect = ({
           onKeyDown={handleKeyDown}
           placeholder={loading ? 'Loading...' : placeholder}
           disabled={loading}
-          className="w-full p-3 rounded-xl bg-neutral-800 border border-neutral-700 text-white placeholder-gray-400 focus:border-blue-500 focus:outline-none"
+          className="w-full p-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-gray-400 focus:border-blue-500 focus:outline-none"
         />
 
         {loading && (
@@ -156,7 +156,7 @@ const SearchableSelect = ({
       {isOpen && filteredOptions.length > 0 && (
         <div
           ref={dropdownRef}
-          className={`absolute z-50 w-full bg-neutral-800 border border-neutral-700 rounded-xl shadow-lg max-h-60 overflow-y-auto ${
+          className={`absolute z-50 w-full bg-white/10 border border-white/15 rounded-xl shadow-lg max-h-60 overflow-y-auto ${
             dropdownPosition === 'above' ? 'bottom-full mb-1' : 'top-full mt-1'
           }`}
         >
@@ -165,7 +165,7 @@ const SearchableSelect = ({
               key={index}
               onMouseDown={handleOptionMouseDown}
               onClick={() => handleOptionClick(option)}
-              className="px-4 py-2 hover:bg-neutral-700 cursor-pointer text-white border-b border-neutral-700 last:border-b-0"
+              className="px-4 py-2 hover:bg-white/15 cursor-pointer text-white border-b border-white/15 last:border-b-0"
             >
               {option}
             </div>
@@ -176,11 +176,11 @@ const SearchableSelect = ({
       {isOpen && filteredOptions.length === 0 && searchTerm && !loading && (
         <div
           ref={dropdownRef}
-          className={`absolute z-50 w-full bg-neutral-800 border border-neutral-700 rounded-xl shadow-lg ${
+          className={`absolute z-50 w-full bg-white/10 border border-white/15 rounded-xl shadow-lg ${
             dropdownPosition === 'above' ? 'bottom-full mb-1' : 'top-full mt-1'
           }`}
         >
-          <div className="px-4 py-2 text-gray-400">
+          <div className="px-4 py-2 text-white/50">
             {allowCustomInput
               ? `Press Enter to use "${searchTerm}"`
               : 'No matches found'}

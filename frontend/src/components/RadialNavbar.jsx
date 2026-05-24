@@ -19,7 +19,10 @@ import {
   TrendingUp,
   Sparkles,
   Zap,
-  Clock
+  Clock,
+  Target,
+  DollarSign,
+  Route,
 } from 'lucide-react';
 import { getSession, clearSession } from '../utils/Session';
 import NotificationSystem from '../pages/NotificationSystem';
@@ -52,6 +55,9 @@ const RadialNavbar = () => {
     { id: 'messages', icon: MessageCircle, path: '/inbox' },
     { id: 'dashboard', icon: BarChart3, path: '/dashboard' },
     { id: 'smart-feed', icon: Sparkles, path: '/personalized-feed' },
+    { id: 'skill-gap', icon: Target, path: '/skill-gap' },
+    { id: 'salary', icon: DollarSign, path: '/salary-insights' },
+    { id: 'timeline', icon: Route, path: `/career-timeline/${user?.username}` },
     { id: 'search-users', icon: Search, path: '/search-users' },
     { id: 'create-post', icon: PlusCircle, path: '/create-post' },
     { id: 'profile', icon: User, path: `/profile/${user?.username}` },
@@ -169,7 +175,7 @@ const RadialNavbar = () => {
                       hover:scale-110 active:scale-95 shadow-lg
                       ${active
                         ? 'bg-white text-black border-white shadow-white/20'
-                        : 'bg-black/80 text-white border-neutral-600 hover:border-white hover:bg-neutral-900'
+                        : 'bg-black/80 text-white border-white/20 hover:border-white hover:bg-white/5'
                       }
                     `}
                   >
@@ -218,7 +224,7 @@ const RadialNavbar = () => {
                         ? 'bg-white text-black border-white'
                         : item.id === 'logout'
                           ? 'bg-red-600/80 text-white border-red-500 hover:bg-red-500'
-                          : 'bg-neutral-800/80 text-white border-neutral-600 hover:border-white hover:bg-neutral-700'
+                          : 'bg-white/10/80 text-white border-white/20 hover:border-white hover:bg-white/15'
                       }
                     `}
                   >
@@ -254,7 +260,7 @@ const RadialNavbar = () => {
             hover:scale-110 active:scale-95 shadow-xl
             ${isOpen
               ? 'bg-white text-black border-white shadow-white/30 rotate-180'
-              : 'bg-black text-white border-neutral-600 hover:border-white shadow-black/30'
+              : 'bg-black text-white border-white/20 hover:border-white shadow-black/30'
             }
           `}
         >

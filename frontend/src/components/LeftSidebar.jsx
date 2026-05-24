@@ -16,6 +16,9 @@ import {
   SparklesIcon,
   BeakerIcon,
   ClockIcon,
+  AdjustmentsHorizontalIcon,
+  CurrencyDollarIcon,
+  MapIcon,
 } from '@heroicons/react/24/solid';
 import axios from 'axios';
 import { clearSession, getSession } from '../utils/Session';
@@ -110,6 +113,21 @@ export default function LeftSidebar() {
       to: '/personalized-feed',
     },
     {
+      icon: <AdjustmentsHorizontalIcon className="h-5 w-5" />,
+      label: 'Skill Gap',
+      to: '/skill-gap',
+    },
+    {
+      icon: <CurrencyDollarIcon className="h-5 w-5" />,
+      label: 'Salary Insights',
+      to: '/salary-insights',
+    },
+    {
+      icon: <MapIcon className="h-5 w-5" />,
+      label: 'My Timeline',
+      to: `/career-timeline/${user.username}`,
+    },
+    {
       icon: <UserIcon className="h-5 w-5" />,
       label: 'Profile',
       to: `/profile/${user.username}`,
@@ -140,7 +158,7 @@ export default function LeftSidebar() {
   ];
 
   return (
-    <div className="w-20 bg-neutral-900 text-white flex flex-col items-center py-6 space-y-6 fixed h-full">
+    <div className="w-20 bg-white/5 text-white flex flex-col items-center py-6 space-y-6 fixed h-full">
       <Link to="/" className="mb-6">
         <img 
           src="/src/images/logo_1.png" 
@@ -153,8 +171,8 @@ export default function LeftSidebar() {
           <button
             key={i}
             onClick={() => setShowNotifications(true)}
-            className={`relative p-2 rounded-lg hover:bg-neutral-800 ${
-              showNotifications ? 'bg-neutral-800' : ''
+            className={`relative p-2 rounded-lg hover:bg-white/10 ${
+              showNotifications ? 'bg-white/10' : ''
             }`}
           >
             {item.icon}
@@ -166,13 +184,13 @@ export default function LeftSidebar() {
           <Link
             key={i}
             to={item.to}
-            className={`p-2 rounded-lg hover:bg-neutral-800 ${
+            className={`p-2 rounded-lg hover:bg-white/10 ${
               item.to === '/'
                 ? pathname === '/'
-                  ? 'bg-neutral-800'
+                  ? 'bg-white/10'
                   : ''
                 : pathname.startsWith(item.to) || (item.to === '/open-roles' && pathname.startsWith('/job/'))
-                ? 'bg-neutral-800'
+                ? 'bg-white/10'
                 : ''
             }`}
           >
@@ -200,7 +218,7 @@ export default function LeftSidebar() {
         )}
 
         {menuOpen && (
-          <div className="absolute bottom-14 left-14 w-48 bg-neutral-800 text-white rounded-xl shadow-lg z-50">
+          <div className="absolute bottom-14 left-14 w-48 bg-white/10 text-white rounded-xl shadow-lg z-50">
             <ul className="flex flex-col">
               {profileMenu.map((item, idx) => (
                 item.onClick ? (
@@ -211,7 +229,7 @@ export default function LeftSidebar() {
                       window.profileMenuOpen = false;
                       item.onClick();
                     }}
-                    className="flex items-center gap-3 px-4 py-3 hover:bg-neutral-700 rounded-lg transition w-full text-left"
+                    className="flex items-center gap-3 px-4 py-3 hover:bg-white/15 rounded-lg transition w-full text-left"
                   >
                     {item.icon}
                     <span className="text-sm">{item.label}</span>
@@ -224,7 +242,7 @@ export default function LeftSidebar() {
                       setMenuOpen(false);
                       window.profileMenuOpen = false;
                     }}
-                    className="flex items-center gap-3 px-4 py-3 hover:bg-neutral-700 rounded-lg transition"
+                    className="flex items-center gap-3 px-4 py-3 hover:bg-white/15 rounded-lg transition"
                   >
                     {item.icon}
                     <span className="text-sm">{item.label}</span>

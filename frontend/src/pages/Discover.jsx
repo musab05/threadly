@@ -14,7 +14,7 @@ export default function Discover() {
     const fetchPosts = async () => {
       try {
         const response = await axios.get(`${import.meta.env.VITE_API_URL}/posts`);
-        setPosts(response.data);
+        setPosts(Array.isArray(response.data) ? response.data : []);
       } catch (error) {
         console.error('Failed to fetch posts:', error);
       }
@@ -103,7 +103,7 @@ export default function Discover() {
             <div
               key={p._id || p.id || i}
               onClick={() => setSelectedPost(p)}
-              className="bg-neutral-900 hover:bg-neutral-800 transition rounded-lg overflow-hidden cursor-pointer shadow-lg"
+              className="bg-white/5 hover:bg-white/10 transition rounded-lg overflow-hidden cursor-pointer shadow-lg"
             >
 
               {hasImage && (
@@ -142,18 +142,18 @@ export default function Discover() {
                     >
                       {p.user?.name}
                     </p>
-                    <p className="text-xs md:text-xs text-neutral-400">
+                    <p className="text-xs md:text-xs text-white/50">
                       {p.user?.headline}
                     </p>
                   </div>
                 </div>
 
                 {excerpt ? (
-                  <p className="text-xs md:text-xs lg:text-sm text-neutral-300 whitespace-pre-line">
+                  <p className="text-xs md:text-xs lg:text-sm text-white/60 whitespace-pre-line">
                     {excerpt}
                   </p>
                 ) : (
-                  <p className="text-xs md:text-xs lg:text-sm text-neutral-500">
+                  <p className="text-xs md:text-xs lg:text-sm text-white/40">
                     No preview available
                   </p>
                 )}

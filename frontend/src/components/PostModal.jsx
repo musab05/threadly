@@ -120,58 +120,58 @@ export default function PostModal({ post, onClose }) {
       className="fixed inset-0 bg-black/80 z-50 flex items-start justify-center backdrop-blur-sm p-0 sm:p-2 md:p-4 overflow-y-auto"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="bg-neutral-900 rounded-none sm:rounded-xl w-full max-w-7xl mx-0 sm:mx-2 md:mx-4 my-0 sm:my-4 md:my-8 overflow-hidden flex flex-col lg:flex-row shadow-2xl border-0 sm:border border-neutral-800 min-h-screen sm:min-h-0 sm:max-h-[90vh]">
+      <div className="bg-white/5 rounded-none sm:rounded-xl w-full max-w-7xl mx-0 sm:mx-2 md:mx-4 my-0 sm:my-4 md:my-8 overflow-hidden flex flex-col lg:flex-row shadow-2xl border-0 sm:border border-white/10 min-h-screen sm:min-h-0 sm:max-h-[90vh]">
 
 
-        <div className="flex lg:hidden justify-between items-center p-4 border-b border-neutral-800 bg-neutral-950 flex-shrink-0 sticky top-0 z-10">
+        <div className="flex lg:hidden justify-between items-center p-4 border-b border-white/10 bg-black flex-shrink-0 sticky top-0 z-10">
           <div className="flex items-center gap-3">
             <img
               src={post.user.profilePicture || '/default-avatar.png'}
               alt={post.user.name}
-              className="w-10 h-10 rounded-full object-cover border border-neutral-700"
+              className="w-10 h-10 rounded-full object-cover border border-white/15"
               onError={e => {
                 e.target.src = '/default-avatar.png';
               }}
             />
             <div>
               <p className="font-semibold text-white text-sm">{post.user.name}</p>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-white/50">
                 @{post.user.username} • {formatDate(post.publishedAt || post.createdAt)}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-neutral-400 hover:text-white text-2xl transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-800"
+            className="text-white/50 hover:text-white text-2xl transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10"
           >
             ×
           </button>
         </div>
 
 
-        <div className="flex-1 lg:max-w-[65%] border-b lg:border-b-0 lg:border-r border-neutral-800 flex flex-col">
+        <div className="flex-1 lg:max-w-[65%] border-b lg:border-b-0 lg:border-r border-white/10 flex flex-col">
 
 
-          <div className="hidden lg:flex justify-between items-center p-4 border-b border-neutral-800 bg-neutral-950 flex-shrink-0">
+          <div className="hidden lg:flex justify-between items-center p-4 border-b border-white/10 bg-black flex-shrink-0">
             <div className="flex items-center gap-3">
               <img
                 src={post.user.profilePicture || '/default-avatar.png'}
                 alt={post.user.name}
-                className="w-12 h-12 rounded-full object-cover border border-neutral-700"
+                className="w-12 h-12 rounded-full object-cover border border-white/15"
                 onError={e => {
                   e.target.src = '/default-avatar.png';
                 }}
               />
               <div>
                 <p className="font-semibold text-white text-base">{post.user.name}</p>
-                <p className="text-sm text-neutral-400">
+                <p className="text-sm text-white/50">
                   @{post.user.username} • {formatDate(post.publishedAt || post.createdAt)}
                 </p>
               </div>
             </div>
             <button
               onClick={onClose}
-              className="text-neutral-400 hover:text-white text-2xl transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-800"
+              className="text-white/50 hover:text-white text-2xl transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10"
             >
               ×
             </button>
@@ -189,11 +189,11 @@ export default function PostModal({ post, onClose }) {
               )}
 
 
-              <div className="mb-6 pb-4 border-b border-neutral-800">
+              <div className="mb-6 pb-4 border-b border-white/10">
                 <div className="flex items-center gap-4 mb-4">
                   <button
                     onClick={toggleLike}
-                    className="flex items-center gap-2 px-3 py-2 rounded-lg transition-all duration-200 text-neutral-400 hover:text-white hover:scale-105 cursor-pointer active:scale-95"
+                    className="flex items-center gap-2 px-3 py-2 rounded-lg transition-all duration-200 text-white/50 hover:text-white hover:scale-105 cursor-pointer active:scale-95"
                   >
                     <span className="text-lg">{isLiked ? '❤️' : '🤍'}</span>
                     <span className="text-white text-sm sm:text-base">{likes.length}</span>
@@ -201,7 +201,7 @@ export default function PostModal({ post, onClose }) {
                 </div>
 
 
-                <div className="flex flex-wrap items-center gap-4 text-sm text-neutral-400">
+                <div className="flex flex-wrap items-center gap-4 text-sm text-white/50">
                   <span>
                     {likes.length} like{likes.length !== 1 ? 's' : ''}
                   </span>
@@ -223,7 +223,7 @@ export default function PostModal({ post, onClose }) {
               <div className="prose prose-invert max-w-none">
                 {post.content ? (
                   <div
-                    className="text-neutral-200 leading-relaxed text-sm sm:text-base"
+                    className="text-white/80 leading-relaxed text-sm sm:text-base"
                     dangerouslySetInnerHTML={{
                       __html: post.content,
                     }}
@@ -233,7 +233,7 @@ export default function PostModal({ post, onClose }) {
                     }}
                   />
                 ) : (
-                  <p className="text-neutral-400 italic text-sm sm:text-base">
+                  <p className="text-white/50 italic text-sm sm:text-base">
                     No content available
                   </p>
                 )}
@@ -243,22 +243,22 @@ export default function PostModal({ post, onClose }) {
         </div>
 
 
-        <div className="w-full lg:w-[35%] flex flex-col bg-neutral-900 min-h-[50vh] lg:min-h-0">
+        <div className="w-full lg:w-[35%] flex flex-col bg-white/5 min-h-[50vh] lg:min-h-0">
 
 
-          <div className="p-4 border-b border-neutral-800 bg-neutral-950 flex-shrink-0 sticky top-0 lg:static z-10">
+          <div className="p-4 border-b border-white/10 bg-black flex-shrink-0 sticky top-0 lg:static z-10">
             <h3 className="text-base sm:text-lg font-bold text-white">
               Comments ({comments.length})
             </h3>
           </div>
 
 
-          <div className="p-4 border-b border-neutral-800 bg-neutral-950 flex-shrink-0 sticky top-[60px] lg:static z-10">
+          <div className="p-4 border-b border-white/10 bg-black flex-shrink-0 sticky top-[60px] lg:static z-10">
             <div className="flex gap-2">
               <textarea
                 value={commentText}
                 onChange={e => setCommentText(e.target.value)}
-                className="flex-1 px-3 py-2 bg-black text-white rounded-lg border border-neutral-700 focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent placeholder-neutral-500 transition-all resize-none min-h-[40px] max-h-[120px] text-sm sm:text-base"
+                className="flex-1 px-3 py-2 bg-black text-white rounded-lg border border-white/15 focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent placeholder-white/30 transition-all resize-none min-h-[40px] max-h-[120px] text-sm sm:text-base"
                 placeholder="Write a comment..."
                 rows="1"
                 onKeyDown={e => {
@@ -277,7 +277,7 @@ export default function PostModal({ post, onClose }) {
                 }}
               />
               <button
-                className="bg-white text-black px-4 py-2 rounded-lg hover:bg-neutral-200 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed self-end text-sm sm:text-base"
+                className="bg-white text-black px-4 py-2 rounded-lg hover:bg-white/90 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed self-end text-sm sm:text-base"
                 disabled={!commentText.trim()}
                 onClick={() => {
                   if (commentText.trim()) {
@@ -289,13 +289,13 @@ export default function PostModal({ post, onClose }) {
                 Post
               </button>
             </div>
-            <p className="text-xs text-neutral-500 mt-2">
+            <p className="text-xs text-white/40 mt-2">
               Press Enter to post, Shift+Enter for new line
             </p>
           </div>
 
 
-          <div className="flex-1 overflow-y-auto scrollbar-hidden bg-neutral-900 pb-4 sm:pb-0">
+          <div className="flex-1 overflow-y-auto scrollbar-hidden bg-white/5 pb-4 sm:pb-0">
             <div className="p-4">
               {comments.length > 0 ? (
                 <div className="space-y-4">
@@ -305,21 +305,21 @@ export default function PostModal({ post, onClose }) {
                     onDelete={deleteComment}
                   />
                   {totalPages > 1 && (
-                    <div className="flex justify-center items-center gap-2 mt-4 pt-4 border-t border-neutral-800">
+                    <div className="flex justify-center items-center gap-2 mt-4 pt-4 border-t border-white/10">
                       <button
                         onClick={() => paginate(currentPage - 1)}
                         disabled={currentPage === 1}
-                        className="px-3 py-1 bg-neutral-800 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                        className="px-3 py-1 bg-white/10 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed text-sm"
                       >
                         Previous
                       </button>
-                      <span className="text-neutral-400 text-sm">
+                      <span className="text-white/50 text-sm">
                         {currentPage} of {totalPages}
                       </span>
                       <button
                         onClick={() => paginate(currentPage + 1)}
                         disabled={currentPage === totalPages}
-                        className="px-3 py-1 bg-neutral-800 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                        className="px-3 py-1 bg-white/10 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed text-sm"
                       >
                         Next
                       </button>
@@ -328,9 +328,9 @@ export default function PostModal({ post, onClose }) {
                 </div>
               ) : (
                 <div className="text-center py-12">
-                  <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-neutral-800 flex items-center justify-center">
+                  <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-white/10 flex items-center justify-center">
                     <svg
-                      className="w-8 h-8 text-neutral-600"
+                      className="w-8 h-8 text-white/30"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -343,10 +343,10 @@ export default function PostModal({ post, onClose }) {
                       />
                     </svg>
                   </div>
-                  <p className="text-neutral-500 font-medium text-base">
+                  <p className="text-white/40 font-medium text-base">
                     No comments yet
                   </p>
-                  <p className="text-neutral-600 text-sm mt-1">
+                  <p className="text-white/30 text-sm mt-1">
                     Be the first to share your thoughts
                   </p>
                 </div>

@@ -495,15 +495,15 @@ const InboxPage = () => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-screen bg-black">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-white"></div>
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-white/30"></div>
       </div>
     );
   }
 
   return (
     <div className="flex h-screen bg-black">
-      <div className={`w-full sm:w-1/2 lg:w-1/3 bg-black border-r border-white flex flex-col ${notificationOpen ? '-z-10' : ''} ${selectedChat ? 'hidden sm:flex' : 'flex'}`}>
-        <div className="p-3 lg:p-4 border-b border-white">
+      <div className={`w-full sm:w-1/2 lg:w-1/3 bg-black border-r border-white/10 flex flex-col ${notificationOpen ? '-z-10' : ''} ${selectedChat ? 'hidden sm:flex' : 'flex'}`}>
+        <div className="p-3 lg:p-4 border-b border-white/10">
           <div className="flex items-center justify-between mb-3 lg:mb-4">
             <h1 className="text-lg lg:text-xl font-semibold text-white">Messages</h1>
             <div className="flex space-x-1 lg:space-x-2">
@@ -529,7 +529,7 @@ const InboxPage = () => {
               placeholder="Search conversations..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 lg:pl-10 pr-4 py-2 bg-black border border-white text-white rounded-lg focus:ring-2 focus:ring-white placeholder-white text-sm lg:text-base"
+              className="w-full pl-8 lg:pl-10 pr-4 py-2 bg-white/5 border border-white/15 text-white rounded-lg focus:ring-2 focus:ring-purple-500 placeholder-white/30 text-sm lg:text-base"
             />
           </div>
         </div>
@@ -544,8 +544,8 @@ const InboxPage = () => {
                 <div
                   key={`group-${conversation.id}-${index}`}
                   onClick={() => selectConversation(conversation)}
-                  className={`p-3 lg:p-4 border-b border-white cursor-pointer hover:bg-white hover:text-black ${
-                    selectedChat?.id === conversation.id ? 'bg-white text-black' : 'text-white'
+                  className={`p-3 lg:p-4 border-b border-white/10 cursor-pointer hover:bg-white/10 ${
+                    selectedChat?.id === conversation.id ? 'bg-white/10 text-white' : 'text-white'
                   }`}
                 >
                   <div className="flex items-center space-x-2 lg:space-x-3">
@@ -602,8 +602,8 @@ const InboxPage = () => {
                 <div
                   key={`direct-${conversation.id}-${index}`}
                   onClick={() => selectConversation(conversation)}
-                  className={`p-4 border-b border-white cursor-pointer hover:bg-white hover:text-black ${
-                    selectedChat?.id === conversation.id ? 'bg-white text-black' : 'text-white'
+                  className={`p-3 lg:p-4 border-b border-white/10 cursor-pointer hover:bg-white/10 ${
+                    selectedChat?.id === conversation.id ? 'bg-white/10 text-white' : 'text-white'
                   }`}
                 >
                   <div className="flex items-center space-x-3">
@@ -654,7 +654,7 @@ const InboxPage = () => {
       <div className={`flex-1 flex flex-col ${notificationOpen ? '-z-10' : ''} ${selectedChat ? 'flex' : 'hidden sm:flex'}`}>
         {selectedChat ? (
           <>
-            <div className="bg-black border-b border-white p-3 lg:p-4">
+            <div className="bg-black border-b border-white/10 p-3 lg:p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2 lg:space-x-3">
                   <button
@@ -688,7 +688,7 @@ const InboxPage = () => {
                       <MoreVertical className="h-5 w-5" />
                     </button>
                     {showChatOptions && (
-                      <div className="absolute right-0 mt-2 w-48 bg-black border border-white rounded-md shadow-lg z-10">
+                      <div className="absolute right-0 mt-2 w-48 bg-white/5 border border-white/15 rounded-md shadow-lg z-10">
                         {selectedChat.isGroup && selectedChat.admin === currentUserId && (
                           <>
                             <button 
@@ -733,7 +733,7 @@ const InboxPage = () => {
                     className={`max-w-xs lg:max-w-md px-3 lg:px-4 py-2 rounded-lg ${
                       message.sender._id === currentUserId
                         ? 'bg-white text-black'
-                        : 'bg-black border border-white text-white'
+                        : 'bg-white/5 border border-white/15 text-white'
                     }`}
                   >
                     {message.sender._id !== currentUserId && selectedChat.isGroup && (
@@ -792,7 +792,7 @@ const InboxPage = () => {
               ))}
               {typingUsers.size > 0 && (
                 <div className="flex justify-start">
-                  <div className="bg-black border border-white text-white px-4 py-2 rounded-lg">
+                  <div className="bg-white/5 border border-white/15 text-white px-4 py-2 rounded-lg">
                     <p className="text-sm italic">{getTypingText()}</p>
                   </div>
                 </div>
@@ -800,13 +800,13 @@ const InboxPage = () => {
               <div ref={messagesEndRef} />
             </div>
 
-            <div className="bg-black border-t border-white p-3 lg:p-4">
+            <div className="bg-black border-t border-white/10 p-3 lg:p-4">
               {selectedImage && (
-                <div className="mb-2 p-2 bg-black border border-white rounded-lg flex items-center justify-between">
+                <div className="mb-2 p-2 bg-white/5 border border-white/15 rounded-lg flex items-center justify-between">
                   <span className="text-xs lg:text-sm text-white">Image selected: {selectedImage.name}</span>
                   <button
                     onClick={() => setSelectedImage(null)}
-                    className="text-white hover:bg-white hover:text-black px-2 py-1 rounded text-sm"
+                    className="text-white/50 hover:bg-white/10 hover:text-white px-2 py-1 rounded text-sm"
                   >
                     ×
                   </button>
@@ -822,11 +822,11 @@ const InboxPage = () => {
                 />
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="p-2 text-white hover:bg-white hover:text-black rounded-full"
+                  className="p-2 text-white/50 hover:bg-white/10 hover:text-white rounded-full"
                 >
                   <Image className="h-4 w-4 lg:h-5 lg:w-5" />
                 </button>
-                <button className="hidden sm:block p-2 text-white hover:bg-white hover:text-black rounded-full">
+                <button className="hidden sm:block p-2 text-white/50 hover:bg-white/10 hover:text-white rounded-full">
                   <Smile className="h-4 w-4 lg:h-5 lg:w-5" />
                 </button>
                 <div className="flex-1">
@@ -838,14 +838,14 @@ const InboxPage = () => {
                     }}
                     onKeyPress={handleKeyPress}
                     placeholder="Type a message..."
-                    className="w-full px-3 lg:px-4 py-2 bg-black border border-white text-white rounded-lg focus:ring-2 focus:ring-white resize-none placeholder-white text-sm lg:text-base"
+                    className="w-full px-3 lg:px-4 py-2 bg-white/5 border border-white/15 text-white rounded-lg focus:ring-2 focus:ring-purple-500 resize-none placeholder-white/30 text-sm lg:text-base"
                     rows={1}
                   />
                 </div>
                 <button
                   onClick={sendMessage}
                   disabled={!messageInput.trim() && !selectedImage}
-                  className="p-2 bg-white text-black rounded-full hover:bg-black hover:text-white hover:border hover:border-white disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="p-2 bg-white text-black rounded-full hover:bg-white/90 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Send className="h-4 w-4 lg:h-5 lg:w-5" />
                 </button>
@@ -868,7 +868,7 @@ const InboxPage = () => {
 
       {showUserSearch && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-black border border-white rounded-lg p-6 w-96 max-h-96 overflow-y-auto">
+          <div className="bg-white/5 border border-white/15 rounded-lg p-6 w-96 max-h-96 overflow-y-auto">
             <h3 className="text-lg font-semibold mb-4 text-white">
               {selectedChat?.isGroup && selectedChat.admin === currentUserId 
                 ? 'Add Members' 
@@ -884,7 +884,7 @@ const InboxPage = () => {
                   setSearchQuery(e.target.value);
                   searchUsers(e.target.value);
                 }}
-                className="w-full px-3 py-2 bg-black border border-white text-white rounded-lg focus:ring-2 focus:ring-white placeholder-white"
+                className="w-full px-3 py-2 bg-white/10 border border-white/20 text-white rounded-lg focus:ring-2 focus:ring-purple-500 placeholder-white/30"
               />
             </div>
             <div className="space-y-2">
@@ -892,7 +892,7 @@ const InboxPage = () => {
                 <div
                   key={`search-${user._id}-${index}`}
                   onClick={() => handleUserSelect(user)}
-                  className="flex items-center space-x-3 p-2 hover:bg-white hover:text-black rounded-lg cursor-pointer text-white"
+                  className="flex items-center space-x-3 p-2 hover:bg-white/10 rounded-lg cursor-pointer text-white"
                 >
                   <img
                     src={user.profilePicture || '/default-avatar.png'}
@@ -913,7 +913,7 @@ const InboxPage = () => {
                   setSearchQuery('');
                   setSearchResults([]);
                 }}
-                className="px-4 py-2 text-white hover:bg-white hover:text-black border border-white rounded"
+                className="px-4 py-2 text-white hover:bg-white/10 border border-white/20 rounded transition-colors"
               >
                 Cancel
               </button>
@@ -924,7 +924,7 @@ const InboxPage = () => {
 
       {showCreateGroup && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-black border border-white rounded-lg p-6 w-96 max-h-96 overflow-y-auto">
+          <div className="bg-white/5 border border-white/15 rounded-lg p-6 w-96 max-h-96 overflow-y-auto">
             <h3 className="text-lg font-semibold mb-4 text-white">Create Group</h3>
             
             <div className="mb-4">
@@ -933,13 +933,13 @@ const InboxPage = () => {
                 placeholder="Group name"
                 value={groupName}
                 onChange={(e) => setGroupName(e.target.value)}
-                className="w-full px-3 py-2 bg-black border border-white text-white rounded-lg focus:ring-2 focus:ring-white placeholder-white mb-3"
+                className="w-full px-3 py-2 bg-white/10 border border-white/20 text-white rounded-lg focus:ring-2 focus:ring-purple-500 placeholder-white/30 mb-3"
               />
               <textarea
                 placeholder="Group description (optional)"
                 value={groupDescription}
                 onChange={(e) => setGroupDescription(e.target.value)}
-                className="w-full px-3 py-2 bg-black border border-white text-white rounded-lg focus:ring-2 focus:ring-white placeholder-white resize-none"
+                className="w-full px-3 py-2 bg-white/10 border border-white/20 text-white rounded-lg focus:ring-2 focus:ring-purple-500 placeholder-white/30 resize-none"
                 rows={2}
               />
             </div>
@@ -953,7 +953,7 @@ const InboxPage = () => {
                   setSearchQuery(e.target.value);
                   searchUsers(e.target.value);
                 }}
-                className="w-full px-3 py-2 bg-black border border-white text-white rounded-lg focus:ring-2 focus:ring-white placeholder-white"
+                className="w-full px-3 py-2 bg-white/10 border border-white/20 text-white rounded-lg focus:ring-2 focus:ring-purple-500 placeholder-white/30"
               />
             </div>
 
@@ -981,7 +981,7 @@ const InboxPage = () => {
                 <div
                   key={`filtered-${user._id}-${index}`}
                   onClick={() => handleUserSelect(user)}
-                  className="flex items-center space-x-3 p-2 hover:bg-white hover:text-black rounded-lg cursor-pointer text-white"
+                  className="flex items-center space-x-3 p-2 hover:bg-white/10 rounded-lg cursor-pointer text-white"
                 >
                   <img
                     src={user.profilePicture || '/default-avatar.png'}
@@ -1006,14 +1006,14 @@ const InboxPage = () => {
                   setSearchQuery('');
                   setSearchResults([]);
                 }}
-                className="px-4 py-2 text-white hover:bg-white hover:text-black border border-white rounded"
+                className="px-4 py-2 text-white hover:bg-white/10 border border-white/20 rounded transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={createGroup}
                 disabled={!groupName.trim() || selectedUsers.length === 0}
-                className="px-4 py-2 bg-white text-black rounded hover:bg-black hover:text-white hover:border hover:border-white disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-4 py-2 bg-white text-black rounded hover:bg-white/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 Create Group
               </button>
@@ -1024,7 +1024,7 @@ const InboxPage = () => {
 
       {showDeleteModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-black border border-white rounded-lg p-6 w-96">
+          <div className="bg-white/5 border border-white/15 rounded-lg p-6 w-96">
             <h3 className="text-lg font-semibold mb-4 text-white">Delete Conversation</h3>
             <p className="text-white mb-4">
               Are you sure you want to delete this conversation? This action cannot be undone.
@@ -1035,13 +1035,13 @@ const InboxPage = () => {
                   setShowDeleteModal(false);
                   setConversationToDelete(null);
                 }}
-                className="px-4 py-2 text-white hover:bg-white hover:text-black border border-white rounded"
+                className="px-4 py-2 text-white hover:bg-white/10 border border-white/20 rounded transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={() => deleteConversation(conversationToDelete)}
-                className="px-4 py-2 bg-white text-black rounded hover:bg-black hover:text-white hover:border hover:border-white"
+                className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition-colors"
               >
                 Delete
               </button>

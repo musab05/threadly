@@ -49,13 +49,13 @@ export default function SearchUsers() {
         <h1 className="text-2xl md:text-3xl font-bold mb-6">Search Users</h1>
         
         <div className="relative mb-8">
-          <MagnifyingGlassIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+          <MagnifyingGlassIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-white/50" />
           <input
             type="text"
             placeholder="Search by name, username, or email..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-12 pr-4 py-3 bg-neutral-900 border border-neutral-700 rounded-lg focus:outline-none focus:border-white transition-colors"
+            className="w-full pl-12 pr-4 py-3 bg-white/5 border border-white/15 rounded-lg focus:outline-none focus:border-white transition-colors"
           />
         </div>
 
@@ -67,7 +67,7 @@ export default function SearchUsers() {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {users.map((user) => (
-            <div key={user._id} className="bg-neutral-900 rounded-lg p-4 border border-neutral-800 hover:border-neutral-600 transition-colors">
+            <div key={user._id} className="bg-white/5 rounded-lg p-4 border border-white/10 hover:border-white/20 transition-colors">
               <div className="flex items-center space-x-3 mb-3">
                 <img
                   src={user.profilePicture}
@@ -76,26 +76,26 @@ export default function SearchUsers() {
                 />
                 <div className="flex-1 min-w-0">
                   <h3 className="font-semibold truncate">{user.name}</h3>
-                  <p className="text-sm text-gray-400 truncate">@{user.username}</p>
+                  <p className="text-sm text-white/50 truncate">@{user.username}</p>
                 </div>
               </div>
               
               {user.headline && (
-                <p className="text-sm text-gray-300 mb-3 line-clamp-2">{user.headline}</p>
+                <p className="text-sm text-white/60 mb-3 line-clamp-2">{user.headline}</p>
               )}
               
               <div className="flex items-center justify-between">
-                <span className="text-xs bg-neutral-800 px-2 py-1 rounded capitalize">
+                <span className="text-xs bg-white/10 px-2 py-1 rounded capitalize">
                   {user.accountType}
                 </span>
                 <div className="flex space-x-2">
                   <Link
                     to={`/profile/${user.username}`}
-                    className="text-sm bg-white text-black px-3 py-1 rounded hover:bg-gray-200 transition-colors"
+                    className="text-sm bg-white text-black px-3 py-1 rounded hover:bg-white/90 transition-colors"
                   >
                     View
                   </Link>
-                  <button className="text-sm bg-neutral-800 px-3 py-1 rounded hover:bg-neutral-700 transition-colors">
+                  <button className="text-sm bg-white/10 px-3 py-1 rounded hover:bg-white/15 transition-colors">
                     <UserPlusIcon className="h-4 w-4" />
                   </button>
                 </div>
@@ -106,7 +106,7 @@ export default function SearchUsers() {
 
         {searchTerm && !loading && users.length === 0 && (
           <div className="text-center py-12">
-            <p className="text-gray-400">No users found for "{searchTerm}"</p>
+            <p className="text-white/50">No users found for "{searchTerm}"</p>
           </div>
         )}
       </div>

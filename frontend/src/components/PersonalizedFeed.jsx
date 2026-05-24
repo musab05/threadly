@@ -110,12 +110,12 @@ const PersonalizedFeed = () => {
           <Sparkles className="w-6 h-6 md:w-8 md:h-8 text-purple-400" />
           Smart Feed
         </h1>
-        <p className="text-neutral-400 text-sm md:text-base">AI-powered personalized content recommendations.</p>
+        <p className="text-white/50 text-sm md:text-base">AI-powered personalized content recommendations.</p>
       </div>
 
       {allPosts.length === 0 ? (
         <div className="text-center py-12">
-          <p className="text-neutral-400">No personalized content available</p>
+          <p className="text-white/50">No personalized content available</p>
         </div>
       ) : (
         <Masonry
@@ -132,7 +132,7 @@ const PersonalizedFeed = () => {
               <div
                 key={post._id || i}
                 onClick={() => setSelectedPost(post)}
-                className="bg-neutral-900 hover:bg-neutral-800 transition rounded-lg overflow-hidden cursor-pointer shadow-lg relative"
+                className="bg-white/5 hover:bg-white/10 transition rounded-lg overflow-hidden cursor-pointer shadow-lg relative"
               >
                 {/* Trending/Relevance Badge */}
                 {post.isTrending ? (
@@ -185,18 +185,18 @@ const PersonalizedFeed = () => {
                       >
                         {author?.name || 'Anonymous'}
                       </p>
-                      <p className="text-xs md:text-xs text-neutral-400">
+                      <p className="text-xs md:text-xs text-white/50">
                         {author?.headline || 'Professional'}
                       </p>
                     </div>
                   </div>
 
                   {excerpt ? (
-                    <p className="text-xs md:text-xs lg:text-sm text-neutral-300 whitespace-pre-line">
+                    <p className="text-xs md:text-xs lg:text-sm text-white/60 whitespace-pre-line">
                       {excerpt}
                     </p>
                   ) : (
-                    <p className="text-xs md:text-xs lg:text-sm text-neutral-500">
+                    <p className="text-xs md:text-xs lg:text-sm text-white/40">
                       No preview available
                     </p>
                   )}

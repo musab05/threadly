@@ -27,7 +27,7 @@ const CreateJob = () => {
       <div className="flex items-center justify-center min-h-screen bg-black text-white">
         <div className="text-center">
           <h2 className="text-2xl font-bold mb-4">Access Denied</h2>
-          <p className="text-gray-400">Only company accounts can create job posts.</p>
+          <p className="text-white/50">Only company accounts can create job posts.</p>
         </div>
       </div>
     );
@@ -47,6 +47,8 @@ const CreateJob = () => {
     whatYouDo: '',
     whatYouGoodAt: '',
     aboutYou: '',
+    applyMethod: 'easy_apply',
+    externalApplyUrl: '',
   });
 
   const [editor, setEditor] = useState(null);
@@ -434,6 +436,8 @@ const CreateJob = () => {
         whatYouDo: form.whatYouDo,
         whatYouGoodAt: form.whatYouGoodAt,
         aboutYou: form.aboutYou,
+        applyMethod: form.applyMethod,
+        externalApplyUrl: form.applyMethod === 'external' ? form.externalApplyUrl : undefined,
       };
 
       const response = await axios.post(`${import.meta.env.VITE_API_URL}/jobs`, payload, {
@@ -456,7 +460,7 @@ const CreateJob = () => {
         <div className="flex items-center gap-4 mb-4 sm:mb-6">
           <button
             onClick={() => navigate(-1)}
-            className="p-2 hover:bg-neutral-800 rounded-lg transition-colors"
+            className="p-2 hover:bg-white/10 rounded-lg transition-colors"
           >
             <ArrowLeft size={20} className="text-white" />
           </button>
@@ -470,14 +474,14 @@ const CreateJob = () => {
               value={form.title}
               onChange={handleChange}
               placeholder="Job Title *"
-              className="w-full p-3 sm:p-4 rounded-lg bg-[#1f1f1f] border border-gray-700 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 text-sm sm:text-base transition-all"
+              className="w-full p-3 sm:p-4 rounded-lg bg-white/5 border border-white/15 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 text-sm sm:text-base transition-all"
               required
             />
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm sm:text-base font-medium text-gray-300">
-              Location {user?.address && <span className="text-xs sm:text-sm text-gray-400">(using company address)</span>}
+            <label className="text-sm sm:text-base font-medium text-white/60">
+              Location {user?.address && <span className="text-xs sm:text-sm text-white/50">(using company address)</span>}
             </label>
             <div className="relative">
               <input
@@ -485,24 +489,24 @@ const CreateJob = () => {
                 value={form.location}
                 onChange={e => handleLocationInputChange(e.target.value)}
                 placeholder={user?.address ? "Company address loaded - modify if needed" : "Enter location or click map icon to select"}
-                className="w-full p-3 sm:p-4 pr-12 sm:pr-14 rounded-lg bg-[#1f1f1f] border border-gray-700 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 text-sm sm:text-base transition-all"
+                className="w-full p-3 sm:p-4 pr-12 sm:pr-14 rounded-lg bg-white/5 border border-white/15 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 text-sm sm:text-base transition-all"
               />
               <button
                 type="button"
                 onClick={() => setShowMapModal(true)}
-                className="absolute right-3 sm:right-4 top-3 sm:top-4 text-gray-400 hover:text-white transition-colors"
+                className="absolute right-3 sm:right-4 top-3 sm:top-4 text-white/50 hover:text-white transition-colors"
               >
                 <MapPin size={18} className="sm:w-5 sm:h-5" />
               </button>
 
               {locationSuggestions.length > 0 && (
-                <div className="absolute z-10 w-full mt-1 bg-[#1f1f1f] border border-gray-700 rounded-lg shadow-lg max-h-48 sm:max-h-60 overflow-y-auto">
+                <div className="absolute z-10 w-full mt-1 bg-white/5 border border-white/15 rounded-lg shadow-lg max-h-48 sm:max-h-60 overflow-y-auto">
                   {locationSuggestions.map((suggestion, index) => (
                     <button
                       key={index}
                       type="button"
                       onClick={() => selectSuggestion(suggestion)}
-                      className="w-full px-3 sm:px-4 py-2 sm:py-3 text-left hover:bg-[#2a2a2a] border-b border-gray-700 last:border-b-0 text-xs sm:text-sm transition-colors"
+                      className="w-full px-3 sm:px-4 py-2 sm:py-3 text-left hover:bg-white/15 border-b border-white/15 last:border-b-0 text-xs sm:text-sm transition-colors"
                     >
                       <div className="font-medium">
                         {suggestion.display_name}
@@ -513,7 +517,7 @@ const CreateJob = () => {
               )}
             </div>
             {form.latitude && form.longitude && (
-              <p className="text-xs sm:text-sm text-gray-400">
+              <p className="text-xs sm:text-sm text-white/50">
                 {user?.address && user?.latitude && user?.longitude && form.latitude === user.latitude && form.longitude === user.longitude
                   ? 'Using company coordinates: '
                   : 'Selected coordinates: '}
@@ -527,7 +531,7 @@ const CreateJob = () => {
               name="type"
               value={form.type}
               onChange={handleChange}
-              className="w-full p-3 sm:p-4 rounded-lg bg-[#1f1f1f] border border-gray-700 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 text-sm sm:text-base transition-all"
+              className="w-full p-3 sm:p-4 rounded-lg bg-white/5 border border-white/15 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 text-sm sm:text-base transition-all"
               required
             >
               <option value="">Select Job Type *</option>
@@ -541,25 +545,25 @@ const CreateJob = () => {
               value={form.salary}
               onChange={handleChange}
               placeholder="Salary (e.g., $50,000 - $70,000)"
-              className="w-full p-3 sm:p-4 rounded-lg bg-[#1f1f1f] border border-gray-700 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 text-sm sm:text-base transition-all"
+              className="w-full p-3 sm:p-4 rounded-lg bg-white/5 border border-white/15 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 text-sm sm:text-base transition-all"
             />
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm sm:text-base font-medium text-gray-300">
+            <label className="text-sm sm:text-base font-medium text-white/60">
               Skills Required
             </label>
             <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2">
               {form.skillsRequired.map((skill, i) => (
                 <span
                   key={i}
-                  className="bg-[#1f1f1f] px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm border border-gray-600 flex items-center gap-1.5"
+                  className="bg-white/5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm border border-white/20 flex items-center gap-1.5"
                 >
                   {skill}
                   <button
                     type="button"
                     onClick={() => removeSkill(skill)}
-                    className="text-gray-400 hover:text-white transition-colors ml-1"
+                    className="text-white/50 hover:text-white transition-colors ml-1"
                   >
                     ×
                   </button>
@@ -574,12 +578,12 @@ const CreateJob = () => {
                 setForm(prev => ({ ...prev, skillInput: e.target.value }))
               }
               onKeyDown={handleSkillKeyDown}
-              className="w-full p-3 sm:p-4 rounded-lg bg-[#1f1f1f] border border-gray-700 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 text-sm sm:text-base transition-all"
+              className="w-full p-3 sm:p-4 rounded-lg bg-white/5 border border-white/15 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 text-sm sm:text-base transition-all"
             />
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm sm:text-base font-medium text-gray-300">
+            <label className="text-sm sm:text-base font-medium text-white/60">
               Perks & Benefits
             </label>
             <textarea
@@ -588,12 +592,12 @@ const CreateJob = () => {
               onChange={handleChange}
               placeholder="List the perks and benefits offered..."
               rows={3}
-              className="w-full p-3 sm:p-4 rounded-lg bg-[#1f1f1f] border border-gray-700 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 resize-vertical text-sm sm:text-base transition-all"
+              className="w-full p-3 sm:p-4 rounded-lg bg-white/5 border border-white/15 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 resize-vertical text-sm sm:text-base transition-all"
             />
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm sm:text-base font-medium text-gray-300">
+            <label className="text-sm sm:text-base font-medium text-white/60">
               What you'll do *
             </label>
             <textarea
@@ -602,13 +606,13 @@ const CreateJob = () => {
               onChange={handleChange}
               placeholder="Describe the main responsibilities and tasks..."
               rows={4}
-              className="w-full p-3 sm:p-4 rounded-lg bg-[#1f1f1f] border border-gray-700 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 resize-vertical text-sm sm:text-base transition-all"
+              className="w-full p-3 sm:p-4 rounded-lg bg-white/5 border border-white/15 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 resize-vertical text-sm sm:text-base transition-all"
               required
             />
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm sm:text-base font-medium text-gray-300">
+            <label className="text-sm sm:text-base font-medium text-white/60">
               What you're good at *
             </label>
             <textarea
@@ -617,13 +621,13 @@ const CreateJob = () => {
               onChange={handleChange}
               placeholder="List the required skills and qualifications..."
               rows={4}
-              className="w-full p-3 sm:p-4 rounded-lg bg-[#1f1f1f] border border-gray-700 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 resize-vertical text-sm sm:text-base transition-all"
+              className="w-full p-3 sm:p-4 rounded-lg bg-white/5 border border-white/15 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 resize-vertical text-sm sm:text-base transition-all"
               required
             />
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm sm:text-base font-medium text-gray-300">
+            <label className="text-sm sm:text-base font-medium text-white/60">
               About you *
             </label>
             <textarea
@@ -632,16 +636,57 @@ const CreateJob = () => {
               onChange={handleChange}
               placeholder="Describe the ideal candidate and company culture fit..."
               rows={3}
-              className="w-full p-3 sm:p-4 rounded-lg bg-[#1f1f1f] border border-gray-700 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 resize-vertical text-sm sm:text-base transition-all"
+              className="w-full p-3 sm:p-4 rounded-lg bg-white/5 border border-white/15 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 resize-vertical text-sm sm:text-base transition-all"
               required
             />
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm sm:text-base font-medium text-gray-300">
+            <label className="text-sm sm:text-base font-medium text-white/60">
+              Application Method *
+            </label>
+            <div className="flex gap-4 mb-2">
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="radio"
+                  name="applyMethod"
+                  value="easy_apply"
+                  checked={form.applyMethod === 'easy_apply'}
+                  onChange={handleChange}
+                  className="accent-purple-500"
+                />
+                <span className="text-sm sm:text-base">Easy Apply (Threadly)</span>
+              </label>
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="radio"
+                  name="applyMethod"
+                  value="external"
+                  checked={form.applyMethod === 'external'}
+                  onChange={handleChange}
+                  className="accent-purple-500"
+                />
+                <span className="text-sm sm:text-base">External Link</span>
+              </label>
+            </div>
+            {form.applyMethod === 'external' && (
+              <input
+                type="url"
+                name="externalApplyUrl"
+                value={form.externalApplyUrl}
+                onChange={handleChange}
+                placeholder="https://company.com/careers/job"
+                className="w-full p-3 sm:p-4 rounded-lg bg-white/5 border border-white/15 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 text-sm sm:text-base transition-all"
+                required={form.applyMethod === 'external'}
+              />
+            )}
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-sm sm:text-base font-medium text-white/60">
               Additional Details
             </label>
-            <div className="bg-[#1f1f1f] border border-gray-700 rounded-lg p-3 sm:p-4 focus-within:border-white focus-within:ring-2 focus-within:ring-white/20 transition-all">
+            <div className="bg-white/5 border border-white/15 rounded-lg p-3 sm:p-4 focus-within:border-white focus-within:ring-2 focus-within:ring-white/20 transition-all">
               <textarea
                 name="description"
                 value={form.description}
@@ -656,14 +701,14 @@ const CreateJob = () => {
             <button
               type="button"
               onClick={() => navigate(-1)}
-              className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-2 border border-white text-white rounded-lg hover:bg-white hover:text-black transition-colors font-medium text-sm sm:text-base"
+              className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-2 border border-white/20 text-white rounded-lg hover:bg-white/10 transition-colors font-medium text-sm sm:text-base"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleSubmit}
-              className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-2 bg-white text-black rounded-lg hover:bg-gray-200 transition-colors font-medium text-sm sm:text-base"
+              className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-2 bg-white text-black rounded-lg hover:bg-white/90 transition-colors font-medium text-sm sm:text-base"
             >
               Publish Job
             </button>
@@ -673,29 +718,29 @@ const CreateJob = () => {
 
       {showMapModal && (
         <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-2 sm:p-4">
-          <div className="bg-[#111] rounded-lg sm:rounded-xl w-full max-w-7xl h-[95vh] sm:h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between p-3 sm:p-4 lg:p-6 border-b border-gray-700 flex-shrink-0">
+          <div className="bg-black rounded-lg sm:rounded-xl w-full max-w-7xl h-[95vh] sm:h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between p-3 sm:p-4 lg:p-6 border-b border-white/15 flex-shrink-0">
               <div>
                 <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-white">
                   Select Job Location
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-400 mt-1">
+                <p className="text-xs sm:text-sm text-white/50 mt-1">
                   Click on the map or search for a location
                 </p>
               </div>
               <button
                 onClick={() => setShowMapModal(false)}
-                className="text-gray-400 hover:text-white transition-colors p-1 rounded-lg hover:bg-gray-800"
+                className="text-white/50 hover:text-white transition-colors p-1 rounded-lg hover:bg-white/10"
               >
                 <X size={20} className="sm:w-6 sm:h-6" />
               </button>
             </div>
 
             <div className="flex-1 flex flex-col overflow-hidden">
-              <div className="lg:hidden flex-shrink-0 border-b border-gray-700 p-3 sm:p-4">
+              <div className="lg:hidden flex-shrink-0 border-b border-white/15 p-3 sm:p-4">
                 <button
                   onClick={() => setShowMobileSidebar(!showMobileSidebar)}
-                  className="w-full flex items-center justify-between p-3 bg-[#1a1a1a] border border-gray-600 rounded-lg hover:bg-[#2a2a2a] transition-colors"
+                  className="w-full flex items-center justify-between p-3 bg-white/10 border border-white/20 rounded-lg hover:bg-white/15 transition-colors"
                 >
                   <div className="flex items-center gap-3">
                     <Search size={16} />
@@ -709,7 +754,7 @@ const CreateJob = () => {
                 <div className={`
                   ${showMobileSidebar ? 'block' : 'hidden'} lg:block 
                   w-full lg:w-80 xl:w-96 
-                  ${showMobileSidebar ? 'border-b border-gray-700 lg:border-b-0' : ''}
+                  ${showMobileSidebar ? 'border-b border-white/15 lg:border-b-0' : ''}
                   flex-shrink-0 overflow-hidden
                 `}>
                   <div className="p-3 sm:p-4 lg:p-0 flex flex-col space-y-3 sm:space-y-4 h-full lg:max-h-full overflow-hidden">
@@ -720,13 +765,13 @@ const CreateJob = () => {
                           value={searchLocation}
                           onChange={e => handleMapSearchInput(e.target.value)}
                           placeholder="Search for a location..."
-                          className="w-full p-3 sm:p-4 pl-10 sm:pl-12 pr-4 rounded-lg sm:rounded-xl bg-[#1a1a1a] border border-gray-600 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 text-sm sm:text-base transition-all"
+                          className="w-full p-3 sm:p-4 pl-10 sm:pl-12 pr-4 rounded-lg sm:rounded-xl bg-white/10 border border-white/20 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/20 text-sm sm:text-base transition-all"
                           onKeyDown={e =>
                             e.key === 'Enter' && searchLocationOnMap()
                           }
                         />
                         <Search
-                          className="absolute left-3 sm:left-4 top-3 sm:top-4 text-gray-400"
+                          className="absolute left-3 sm:left-4 top-3 sm:top-4 text-white/50"
                           size={16}
                         />
                       </div>
@@ -734,14 +779,14 @@ const CreateJob = () => {
                       <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 mt-3">
                         <button
                           onClick={searchLocationOnMap}
-                          className="flex-1 px-3 sm:px-4 py-2 sm:py-2.5 bg-white text-black hover:bg-gray-200 rounded-lg text-sm sm:text-base font-medium transition-colors"
+                          className="flex-1 px-3 sm:px-4 py-2 sm:py-2.5 bg-white text-black hover:bg-white/90 rounded-lg text-sm sm:text-base font-medium transition-colors"
                         >
                           Search
                         </button>
                         <button
                           onClick={getCurrentLocation}
                           disabled={isLoadingLocation}
-                          className="flex-1 sm:flex-initial px-3 sm:px-4 py-2 sm:py-2.5 bg-[#1f1f1f] border border-gray-600 hover:bg-[#2a2a2a] disabled:bg-gray-800 disabled:cursor-not-allowed text-white rounded-lg text-sm sm:text-base font-medium transition-colors flex items-center justify-center gap-2"
+                          className="flex-1 sm:flex-initial px-3 sm:px-4 py-2 sm:py-2.5 bg-white/5 border border-white/20 hover:bg-white/15 disabled:bg-white/10 disabled:cursor-not-allowed text-white rounded-lg text-sm sm:text-base font-medium transition-colors flex items-center justify-center gap-2"
                         >
                           {isLoadingLocation ? (
                             <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -759,9 +804,9 @@ const CreateJob = () => {
                     </div>
 
                     {mapSearchSuggestions.length > 0 && (
-                      <div className="bg-[#1a1a1a] border border-gray-600 rounded-lg sm:rounded-xl overflow-hidden flex-shrink-0">
-                        <div className="p-3 sm:p-4 border-b border-gray-700">
-                          <h4 className="text-sm sm:text-base font-semibold text-gray-300">
+                      <div className="bg-white/10 border border-white/20 rounded-lg sm:rounded-xl overflow-hidden flex-shrink-0">
+                        <div className="p-3 sm:p-4 border-b border-white/15">
+                          <h4 className="text-sm sm:text-base font-semibold text-white/60">
                             Search Results
                           </h4>
                         </div>
@@ -771,12 +816,12 @@ const CreateJob = () => {
                               key={index}
                               type="button"
                               onClick={() => selectMapSuggestion(suggestion)}
-                              className="w-full px-3 sm:px-4 py-2 sm:py-3 text-left hover:bg-[#2a2a2a] border-b border-gray-700 last:border-b-0 text-xs sm:text-sm transition-colors group"
+                              className="w-full px-3 sm:px-4 py-2 sm:py-3 text-left hover:bg-white/15 border-b border-white/15 last:border-b-0 text-xs sm:text-sm transition-colors group"
                             >
                               <div className="flex items-start gap-2 sm:gap-3">
                                 <MapPin
                                   size={14}
-                                  className="text-gray-400 group-hover:text-white mt-0.5 flex-shrink-0 sm:w-4 sm:h-4"
+                                  className="text-white/50 group-hover:text-white mt-0.5 flex-shrink-0 sm:w-4 sm:h-4"
                                 />
                                 <div className="min-w-0">
                                   <div className="font-medium text-white group-hover:text-white line-clamp-2 break-words">
@@ -793,9 +838,9 @@ const CreateJob = () => {
                     <div className="flex-1 min-h-0 overflow-hidden">
                       {recentSearches.length > 0 &&
                         mapSearchSuggestions.length === 0 && (
-                          <div className="bg-[#1a1a1a] border border-gray-600 rounded-lg sm:rounded-xl overflow-hidden h-full flex flex-col">
-                            <div className="p-3 sm:p-4 border-b border-gray-700 flex-shrink-0">
-                              <h4 className="text-sm sm:text-base font-semibold text-gray-300 flex items-center gap-2">
+                          <div className="bg-white/10 border border-white/20 rounded-lg sm:rounded-xl overflow-hidden h-full flex flex-col">
+                            <div className="p-3 sm:p-4 border-b border-white/15 flex-shrink-0">
+                              <h4 className="text-sm sm:text-base font-semibold text-white/60 flex items-center gap-2">
                                 <Clock size={14} className="sm:w-4 sm:h-4" />
                                 Recent Searches
                               </h4>
@@ -806,12 +851,12 @@ const CreateJob = () => {
                                   key={index}
                                   type="button"
                                   onClick={() => selectQuickLocation(location)}
-                                  className="w-full px-3 sm:px-4 py-2 sm:py-3 text-left hover:bg-[#2a2a2a] border-b border-gray-700 last:border-b-0 text-xs sm:text-sm transition-colors group"
+                                  className="w-full px-3 sm:px-4 py-2 sm:py-3 text-left hover:bg-white/15 border-b border-white/15 last:border-b-0 text-xs sm:text-sm transition-colors group"
                                 >
                                   <div className="flex items-center gap-2 sm:gap-3">
                                     <Clock
                                       size={12}
-                                      className="text-gray-400 group-hover:text-white sm:w-4 sm:h-4"
+                                      className="text-white/50 group-hover:text-white sm:w-4 sm:h-4"
                                     />
                                     <div className="font-medium text-white group-hover:text-white truncate">
                                       {location.name}
@@ -824,9 +869,9 @@ const CreateJob = () => {
                         )}
 
                       {mapSearchSuggestions.length === 0 && recentSearches.length === 0 && (
-                        <div className="bg-[#1a1a1a] border border-gray-600 rounded-lg sm:rounded-xl overflow-hidden h-full flex flex-col">
-                          <div className="p-3 sm:p-4 border-b border-gray-700 flex-shrink-0">
-                            <h4 className="text-sm sm:text-base font-semibold text-gray-300 flex items-center gap-2">
+                        <div className="bg-white/10 border border-white/20 rounded-lg sm:rounded-xl overflow-hidden h-full flex flex-col">
+                          <div className="p-3 sm:p-4 border-b border-white/15 flex-shrink-0">
+                            <h4 className="text-sm sm:text-base font-semibold text-white/60 flex items-center gap-2">
                               <Star size={14} className="sm:w-4 sm:h-4" />
                               Popular Locations
                             </h4>
@@ -837,12 +882,12 @@ const CreateJob = () => {
                                 key={index}
                                 type="button"
                                 onClick={() => selectQuickLocation(location)}
-                                className="w-full px-3 sm:px-4 py-2 sm:py-3 text-left hover:bg-[#2a2a2a] border-b border-gray-700 last:border-b-0 text-xs sm:text-sm transition-colors group"
+                                className="w-full px-3 sm:px-4 py-2 sm:py-3 text-left hover:bg-white/15 border-b border-white/15 last:border-b-0 text-xs sm:text-sm transition-colors group"
                               >
                                 <div className="flex items-center gap-2 sm:gap-3">
                                   <Star
                                     size={12}
-                                    className="text-gray-400 group-hover:text-white sm:w-4 sm:h-4"
+                                    className="text-white/50 group-hover:text-white sm:w-4 sm:h-4"
                                   />
                                   <div className="font-medium text-white group-hover:text-white">
                                     {location.name}
@@ -858,11 +903,11 @@ const CreateJob = () => {
                 </div>
 
                 <div className="flex-1 flex flex-col min-h-0 p-3 sm:p-4 lg:p-0">
-                  <div className="flex-1 bg-[#1a1a1a] rounded-lg sm:rounded-xl overflow-hidden border border-gray-600 relative min-h-64 sm:min-h-80 lg:min-h-96">
+                  <div className="flex-1 bg-white/10 rounded-lg sm:rounded-xl overflow-hidden border border-white/20 relative min-h-64 sm:min-h-80 lg:min-h-96">
                     {!mapLoaded && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-[#1a1a1a] text-gray-400">
+                      <div className="absolute inset-0 flex items-center justify-center bg-white/10 text-white/50">
                         <div className="text-center">
-                          <div className="w-6 h-6 sm:w-8 sm:h-8 border-2 border-gray-600 border-t-white rounded-full animate-spin mx-auto mb-2"></div>
+                          <div className="w-6 h-6 sm:w-8 sm:h-8 border-2 border-white/20 border-t-white rounded-full animate-spin mx-auto mb-2"></div>
                           <div className="text-xs sm:text-sm">Loading interactive map...</div>
                         </div>
                       </div>
@@ -873,7 +918,7 @@ const CreateJob = () => {
                     ></div>
 
                     {selectedMarker && (
-                      <div className="absolute top-2 sm:top-4 left-2 sm:left-4 right-2 sm:right-4 bg-black/90 backdrop-blur-sm border border-gray-600 rounded-lg p-2 sm:p-3">
+                      <div className="absolute top-2 sm:top-4 left-2 sm:left-4 right-2 sm:right-4 bg-black/90 backdrop-blur-sm border border-white/20 rounded-lg p-2 sm:p-3">
                         <div className="flex items-start gap-2 sm:gap-3">
                           <Crosshair
                             size={14}
@@ -883,10 +928,10 @@ const CreateJob = () => {
                             <div className="text-xs sm:text-sm font-medium text-white mb-1">
                               Selected Location
                             </div>
-                            <div className="text-xs sm:text-sm text-gray-300 break-words line-clamp-2">
+                            <div className="text-xs sm:text-sm text-white/60 break-words line-clamp-2">
                               {searchLocation}
                             </div>
-                            <div className="text-xs text-gray-400 mt-1">
+                            <div className="text-xs text-white/50 mt-1">
                               {selectedMarker.lat.toFixed(6)},{' '}
                               {selectedMarker.lng.toFixed(6)}
                             </div>
@@ -902,14 +947,14 @@ const CreateJob = () => {
                         setShowMapModal(false);
                         setShowMobileSidebar(false);
                       }}
-                      className="w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-2.5 border border-gray-600 rounded-lg hover:bg-[#1f1f1f] text-white text-sm sm:text-base font-medium transition-colors order-2 sm:order-1"
+                      className="w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-2.5 border border-white/20 rounded-lg hover:bg-white/5 text-white text-sm sm:text-base font-medium transition-colors order-2 sm:order-1"
                     >
                       Cancel
                     </button>
                     <button
                       onClick={confirmLocationSelection}
                       disabled={!selectedMarker}
-                      className="w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-2.5 bg-white text-black hover:bg-gray-200 disabled:bg-gray-600 disabled:cursor-not-allowed disabled:text-gray-400 rounded-lg text-sm sm:text-base font-medium transition-colors flex items-center justify-center gap-2 order-1 sm:order-2"
+                      className="w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-2.5 bg-white text-black hover:bg-white/90 disabled:bg-white/20 disabled:cursor-not-allowed disabled:text-white/50 rounded-lg text-sm sm:text-base font-medium transition-colors flex items-center justify-center gap-2 order-1 sm:order-2"
                     >
                       <MapPin size={16} />
                       Confirm Location

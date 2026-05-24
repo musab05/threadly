@@ -108,7 +108,7 @@ const Analytics = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-neutral-950 text-white p-6 flex items-center justify-center">
+      <div className="min-h-screen bg-black text-white p-6 flex items-center justify-center">
         <div className="text-center">
           <div className="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
           <p>Loading analytics...</p>
@@ -118,16 +118,16 @@ const Analytics = () => {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-white p-3 sm:p-4 lg:p-6">
+    <div className="min-h-screen bg-black text-white p-3 sm:p-4 lg:p-6">
       <div className="mb-6 sm:mb-8">
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-2">Analytics Dashboard</h1>
-        <p className="text-neutral-400 text-sm sm:text-base">Track your performance and engagement metrics</p>
+        <p className="text-white/50 text-sm sm:text-base">Track your performance and engagement metrics</p>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 lg:gap-6 mb-6 sm:mb-8">
-        <div className="bg-neutral-900 p-3 sm:p-4 rounded-xl border border-neutral-800">
+        <div className="bg-white/5 p-3 sm:p-4 rounded-xl border border-white/10">
           <div className="flex items-center gap-2 sm:gap-3 mb-2">
             <BarChart3 className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400" />
-            <span className="text-xs sm:text-sm text-neutral-400">Posts</span>
+            <span className="text-xs sm:text-sm text-white/50">Posts</span>
           </div>
           <p className="text-lg sm:text-xl lg:text-2xl font-bold">{analytics.totalPosts}</p>
           <div className="flex items-center gap-1 mt-1">
@@ -136,10 +136,10 @@ const Analytics = () => {
           </div>
         </div>
 
-        <div className="bg-neutral-900 p-3 sm:p-4 rounded-xl border border-neutral-800">
+        <div className="bg-white/5 p-3 sm:p-4 rounded-xl border border-white/10">
           <div className="flex items-center gap-2 sm:gap-3 mb-2">
             <Heart className="w-4 h-4 sm:w-5 sm:h-5 text-red-400" />
-            <span className="text-xs sm:text-sm text-neutral-400">Total Likes</span>
+            <span className="text-xs sm:text-sm text-white/50">Total Likes</span>
           </div>
           <p className="text-lg sm:text-xl lg:text-2xl font-bold">{analytics.totalLikes}</p>
           <div className="flex items-center gap-1 mt-1">
@@ -148,10 +148,10 @@ const Analytics = () => {
           </div>
         </div>
 
-        <div className="bg-neutral-900 p-3 sm:p-4 rounded-xl border border-neutral-800">
+        <div className="bg-white/5 p-3 sm:p-4 rounded-xl border border-white/10">
           <div className="flex items-center gap-2 sm:gap-3 mb-2">
             <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5 text-green-400" />
-            <span className="text-xs sm:text-sm text-neutral-400">Comments</span>
+            <span className="text-xs sm:text-sm text-white/50">Comments</span>
           </div>
           <p className="text-lg sm:text-xl lg:text-2xl font-bold">{analytics.totalComments}</p>
           <div className="flex items-center gap-1 mt-1">
@@ -160,10 +160,10 @@ const Analytics = () => {
           </div>
         </div>
 
-        <div className="bg-neutral-900 p-3 sm:p-4 rounded-xl border border-neutral-800">
+        <div className="bg-white/5 p-3 sm:p-4 rounded-xl border border-white/10">
           <div className="flex items-center gap-2 sm:gap-3 mb-2">
             <Eye className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-400" />
-            <span className="text-xs sm:text-sm text-neutral-400">Profile Views</span>
+            <span className="text-xs sm:text-sm text-white/50">Profile Views</span>
           </div>
           <p className="text-lg sm:text-xl lg:text-2xl font-bold">{analytics.profileViews}</p>
           <div className="flex items-center gap-1 mt-1">
@@ -172,10 +172,10 @@ const Analytics = () => {
           </div>
         </div>
 
-        <div className="bg-neutral-900 p-3 sm:p-4 rounded-xl border border-neutral-800">
+        <div className="bg-white/5 p-3 sm:p-4 rounded-xl border border-white/10">
           <div className="flex items-center gap-2 sm:gap-3 mb-2">
             <Users className="w-4 h-4 sm:w-5 sm:h-5 text-purple-400" />
-            <span className="text-xs sm:text-sm text-neutral-400">Connections</span>
+            <span className="text-xs sm:text-sm text-white/50">Connections</span>
           </div>
           <p className="text-lg sm:text-xl lg:text-2xl font-bold">{analytics.connections}</p>
           <div className="flex items-center gap-1 mt-1">
@@ -184,10 +184,10 @@ const Analytics = () => {
           </div>
         </div>
 
-        <div className="bg-neutral-900 p-3 sm:p-4 rounded-xl border border-neutral-800">
+        <div className="bg-white/5 p-3 sm:p-4 rounded-xl border border-white/10">
           <div className="flex items-center gap-2 sm:gap-3 mb-2">
             <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-orange-400" />
-            <span className="text-xs sm:text-sm text-neutral-400">Engagement</span>
+            <span className="text-xs sm:text-sm text-white/50">Engagement</span>
           </div>
           <p className="text-lg sm:text-xl lg:text-2xl font-bold">{getEngagementRate()}</p>
           <div className="flex items-center gap-1 mt-1">
@@ -197,8 +197,8 @@ const Analytics = () => {
         </div>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
-        <div className="bg-neutral-900 rounded-xl border border-neutral-800 overflow-hidden">
-          <div className="p-4 sm:p-6 border-b border-neutral-800">
+        <div className="bg-white/5 rounded-xl border border-white/10 overflow-hidden">
+          <div className="p-4 sm:p-6 border-b border-white/10">
             <div className="flex items-center gap-3">
               <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-orange-400" />
               <h2 className="text-lg sm:text-xl font-semibold">Top Performing Posts</h2>
@@ -207,7 +207,7 @@ const Analytics = () => {
           <div className="max-h-96 overflow-y-auto scrollbar-hidden">
             <div className="p-4 sm:p-6 space-y-3 sm:space-y-4">
               {getTopPosts().map((post, index) => (
-                <div key={post._id} className="p-3 rounded-lg bg-neutral-800/50 hover:bg-neutral-800/70 transition-colors">
+                <div key={post._id} className="p-3 rounded-lg bg-white/10/50 hover:bg-white/10/70 transition-colors">
                   <div className="flex items-start gap-3">
                     <div className="w-6 h-6 sm:w-8 sm:h-8 bg-orange-500 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold flex-shrink-0">
                       {index + 1}
@@ -216,7 +216,7 @@ const Analytics = () => {
                       <p className="text-sm sm:text-base font-medium text-white mb-2 break-words">
                         {post.content?.replace(/<[^>]*>/g, '').substring(0, 120) || 'No content'}...
                       </p>
-                      <div className="flex items-center gap-4 text-xs sm:text-sm text-neutral-400">
+                      <div className="flex items-center gap-4 text-xs sm:text-sm text-white/50">
                         <span className="flex items-center gap-1">
                           <Heart className="w-3 h-3 text-red-400" />
                           {post.likes?.length || 0}
@@ -225,7 +225,7 @@ const Analytics = () => {
                           <MessageSquare className="w-3 h-3 text-blue-400" />
                           {post.comments?.length || 0}
                         </span>
-                        <span className="text-neutral-500">
+                        <span className="text-white/40">
                           {new Date(post.createdAt).toLocaleDateString()}
                         </span>
                       </div>
@@ -235,16 +235,16 @@ const Analytics = () => {
               ))}
               {getTopPosts().length === 0 && (
                 <div className="text-center py-12">
-                  <BarChart3 className="w-12 h-12 text-neutral-600 mx-auto mb-4" />
-                  <p className="text-neutral-500 font-medium">No posts available</p>
-                  <p className="text-neutral-600 text-sm mt-1">Create your first post to see analytics</p>
+                  <BarChart3 className="w-12 h-12 text-white/30 mx-auto mb-4" />
+                  <p className="text-white/40 font-medium">No posts available</p>
+                  <p className="text-white/30 text-sm mt-1">Create your first post to see analytics</p>
                 </div>
               )}
             </div>
           </div>
         </div>
-        <div className="bg-neutral-900 rounded-xl border border-neutral-800 overflow-hidden">
-          <div className="p-4 sm:p-6 border-b border-neutral-800">
+        <div className="bg-white/5 rounded-xl border border-white/10 overflow-hidden">
+          <div className="p-4 sm:p-6 border-b border-white/10">
             <div className="flex items-center gap-3">
               <Activity className="w-5 h-5 sm:w-6 sm:h-6 text-blue-400" />
               <h2 className="text-lg sm:text-xl font-semibold">Recent Activity</h2>
@@ -253,25 +253,25 @@ const Analytics = () => {
           <div className="max-h-96 overflow-y-auto scrollbar-hidden">
             <div className="p-4 sm:p-6 space-y-3 sm:space-y-4">
               {notifications.slice(0, 10).map(notification => (
-                <div key={notification._id} className="flex items-start gap-3 p-3 rounded-lg bg-neutral-800/50 hover:bg-neutral-800/70 transition-colors">
-                  <div className="w-2 h-2 bg-blue-400 rounded-full mt-2 flex-shrink-0"></div>
+                <div key={notification._id} className="flex items-start gap-3 p-3 rounded-lg bg-white/10/50 hover:bg-white/10/70 transition-colors">
+                  <div className="w-2 h-2 bg-purple-400 rounded-full mt-2 flex-shrink-0"></div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm sm:text-base text-white break-words">{notification.message}</p>
                     <div className="flex items-center gap-2 mt-1">
-                      <p className="text-xs text-neutral-400">
+                      <p className="text-xs text-white/50">
                         {new Date(notification.createdAt).toLocaleDateString()}
                       </p>
-                      <span className="w-1 h-1 bg-neutral-600 rounded-full"></span>
-                      <span className="text-xs text-neutral-500 capitalize">{notification.type?.replace('_', ' ')}</span>
+                      <span className="w-1 h-1 bg-white/20 rounded-full"></span>
+                      <span className="text-xs text-white/40 capitalize">{notification.type?.replace('_', ' ')}</span>
                     </div>
                   </div>
                 </div>
               ))}
               {notifications.length === 0 && (
                 <div className="text-center py-12">
-                  <Activity className="w-12 h-12 text-neutral-600 mx-auto mb-4" />
-                  <p className="text-neutral-500 font-medium">No recent activity</p>
-                  <p className="text-neutral-600 text-sm mt-1">Start engaging to see activity here</p>
+                  <Activity className="w-12 h-12 text-white/30 mx-auto mb-4" />
+                  <p className="text-white/40 font-medium">No recent activity</p>
+                  <p className="text-white/30 text-sm mt-1">Start engaging to see activity here</p>
                 </div>
               )}
             </div>

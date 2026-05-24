@@ -114,6 +114,15 @@ const SignIn = () => {
                 </div>
               </div>
 
+              <div className="flex justify-end mt-2">
+                <Link
+                  to="/forgot-password"
+                  className="text-sm text-gray-600 hover:text-black hover:underline transition-colors"
+                >
+                  Forgot Password?
+                </Link>
+              </div>
+
               <button
                 type="submit"
                 className="w-full bg-black text-white py-3.5 rounded-xl hover:bg-gray-900 transition-all duration-200 font-medium flex items-center justify-center gap-2 group"

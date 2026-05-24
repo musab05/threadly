@@ -687,6 +687,15 @@ const SignUp = () => {
               Sign In
             </Link>
           </p>
+          <p className="text-gray-600 mt-2">
+            Forgot your password?{" "}
+            <Link
+              to="/forgot-password"
+              className="text-black font-medium hover:underline transition-all duration-200"
+            >
+              Reset it here
+            </Link>
+          </p>
         </div>
       </div>
       {showMapModal && (

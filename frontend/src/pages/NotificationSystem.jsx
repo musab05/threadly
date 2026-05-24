@@ -194,7 +194,7 @@ const NotificationCenter = ({ isOpen, onClose }) => {
 
     switch (type) {
       case 'follow':
-        return 'bg-blue-500';
+        return 'bg-purple-500';
       case 'connection_request':
       case 'connection_accepted':
         return 'bg-green-500';
@@ -208,9 +208,9 @@ const NotificationCenter = ({ isOpen, onClose }) => {
       case 'post_published':
         return 'bg-yellow-500';
       case 'profile_view':
-        return 'bg-gray-500';
+        return 'bg-white/30';
       default:
-        return 'bg-neutral-500';
+        return 'bg-white/30';
     }
   };
 
@@ -245,9 +245,9 @@ const NotificationCenter = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm" onClick={onClose}>
-      <div className="fixed top-0 left-1/2 transform -translate-x-1/2 lg:-translate-x-3/5 h-5/6 w-full sm:w-4/5 lg:w-3/5 bg-neutral-900 border border-neutral-700 shadow-2xl rounded-b-lg flex flex-col" onClick={e => e.stopPropagation()}>
+      <div className="fixed top-0 left-1/2 transform -translate-x-1/2 lg:-translate-x-3/5 h-5/6 w-full sm:w-4/5 lg:w-3/5 bg-white/5 border border-white/15 shadow-2xl rounded-b-lg flex flex-col" onClick={e => e.stopPropagation()}>
 
-        <div className="sticky top-0 z-10 bg-neutral-900 border-b border-neutral-800 p-3 lg:p-4">
+        <div className="sticky top-0 z-10 bg-white/5 border-b border-white/10 p-3 lg:p-4">
           <div className="flex items-center justify-between mb-3 lg:mb-4">
             <div className="flex items-center gap-2 lg:gap-3">
               <div className="relative">
@@ -262,7 +262,7 @@ const NotificationCenter = ({ isOpen, onClose }) => {
             </div>
             <button
               onClick={onClose}
-              className="p-2 text-neutral-400 hover:text-white hover:bg-neutral-800 rounded-lg transition-colors"
+              className="p-2 text-white/50 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
             >
               <X size={18} className="lg:w-5 lg:h-5" />
             </button>
@@ -270,7 +270,7 @@ const NotificationCenter = ({ isOpen, onClose }) => {
 
   
           <div className="flex items-center justify-between mb-3 lg:mb-4">
-            <div className="text-xs lg:text-sm text-neutral-400">
+            <div className="text-xs lg:text-sm text-white/50">
               {stats.unreadCount > 0 && (
                 <span className="text-white font-medium">{stats.unreadCount} unread</span>
               )}
@@ -279,7 +279,7 @@ const NotificationCenter = ({ isOpen, onClose }) => {
             <div className="flex items-center gap-1 lg:gap-2">
               <button
                 onClick={() => fetchNotifications(1, true)}
-                className="p-2 text-neutral-400 hover:text-white hover:bg-neutral-800 rounded-lg transition-colors"
+                className="p-2 text-white/50 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
                 disabled={loading}
               >
                 <RefreshCw size={14} className={`lg:w-4 lg:h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -287,7 +287,7 @@ const NotificationCenter = ({ isOpen, onClose }) => {
               {stats.unreadCount > 0 && (
                 <button
                   onClick={markAllAsRead}
-                  className="p-2 text-neutral-400 hover:text-white hover:bg-neutral-800 rounded-lg transition-colors"
+                  className="p-2 text-white/50 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
                   title="Mark all as read"
                 >
                   <CheckCheck size={14} className="lg:w-4 lg:h-4" />
@@ -300,7 +300,7 @@ const NotificationCenter = ({ isOpen, onClose }) => {
           <div className="relative">
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center gap-2 px-2 lg:px-3 py-2 bg-neutral-800 text-white rounded-lg hover:bg-neutral-700 transition-colors text-sm lg:text-base w-full sm:w-auto"
+              className="flex items-center gap-2 px-2 lg:px-3 py-2 bg-white/10 text-white rounded-lg hover:bg-white/15 transition-colors text-sm lg:text-base w-full sm:w-auto"
             >
               <Filter size={14} className="lg:w-4 lg:h-4" />
               <span className="truncate">{filterOptions.find(f => f.value === filter)?.label}</span>
@@ -308,7 +308,7 @@ const NotificationCenter = ({ isOpen, onClose }) => {
             </button>
 
             {showFilters && (
-              <div className="absolute top-full left-0 right-0 mt-2 bg-neutral-800 border border-neutral-700 rounded-lg shadow-lg z-20">
+              <div className="absolute top-full left-0 right-0 mt-2 bg-white/10 border border-white/15 rounded-lg shadow-lg z-20">
                 {filterOptions.map(option => (
                   <button
                     key={option.value}
@@ -316,7 +316,7 @@ const NotificationCenter = ({ isOpen, onClose }) => {
                       setFilter(option.value);
                       setShowFilters(false);
                     }}
-                    className={`w-full text-left px-4 py-2 text-sm hover:bg-neutral-700 transition-colors ${filter === option.value ? 'bg-neutral-700 text-white' : 'text-neutral-300'
+                    className={`w-full text-left px-4 py-2 text-sm hover:bg-white/15 transition-colors ${filter === option.value ? 'bg-white/15 text-white' : 'text-white/60'
                       }`}
                   >
                     {option.label}
@@ -335,9 +335,9 @@ const NotificationCenter = ({ isOpen, onClose }) => {
             </div>
           ) : notifications.length === 0 ? (
             <div className="text-center py-8">
-              <Bell size={48} className="text-neutral-600 mx-auto mb-4" />
-              <p className="text-neutral-400">No notifications yet</p>
-              <p className="text-sm text-neutral-500 mt-2">
+              <Bell size={48} className="text-white/30 mx-auto mb-4" />
+              <p className="text-white/50">No notifications yet</p>
+              <p className="text-sm text-white/40 mt-2">
                 You'll see your latest updates here
               </p>
             </div>
@@ -346,12 +346,12 @@ const NotificationCenter = ({ isOpen, onClose }) => {
               {notifications.map((notification) => (
                 <div
                   key={notification._id}
-                  className={`group relative bg-neutral-800 border border-neutral-700 rounded-xl p-3 lg:p-4 hover:bg-neutral-750 transition-all duration-200 ${!notification.isRead ? 'bg-opacity-100 border-neutral-600' : 'bg-opacity-50'
+                  className={`group relative bg-white/10 border border-white/15 rounded-xl p-3 lg:p-4 hover:bg-white/10 transition-all duration-200 ${!notification.isRead ? 'bg-opacity-100 border-white/20' : 'bg-opacity-50'
                     }`}
                 >
         
                   {!notification.isRead && (
-                    <div className="absolute left-2 top-4 w-2 h-2 bg-blue-500 rounded-full"></div>
+                    <div className="absolute left-2 top-4 w-2 h-2 bg-purple-500 rounded-full"></div>
                   )}
 
                   <div className="flex items-start gap-2 lg:gap-3 pl-3 lg:pl-4">
@@ -374,28 +374,28 @@ const NotificationCenter = ({ isOpen, onClose }) => {
                           <h4 className="text-xs lg:text-sm font-medium text-white mb-1">
                             {notification.title}
                           </h4>
-                          <p className="text-xs lg:text-sm text-neutral-300 leading-relaxed">
+                          <p className="text-xs lg:text-sm text-white/60 leading-relaxed">
                             {notification.message}
                           </p>
 
               
                           {notification.metadata?.postTitle && (
-                            <p className="text-xs text-neutral-400 mt-1 italic">
+                            <p className="text-xs text-white/50 mt-1 italic">
                               "{notification.metadata.postTitle}"
                             </p>
                           )}
                           {notification.metadata?.commentText && (
-                            <p className="text-xs text-neutral-400 mt-1 italic">
+                            <p className="text-xs text-white/50 mt-1 italic">
                               "{notification.metadata.commentText}"
                             </p>
                           )}
 
                           <div className="flex items-center gap-2 mt-1 lg:mt-2">
-                            <span className="text-xs text-neutral-500">
+                            <span className="text-xs text-white/40">
                               {getTimeDisplay(notification.createdAt)}
                             </span>
                             {notification.batchCount > 1 && (
-                              <span className="text-xs bg-neutral-700 text-neutral-300 px-1.5 lg:px-2 py-1 rounded-full">
+                              <span className="text-xs bg-white/15 text-white/60 px-1.5 lg:px-2 py-1 rounded-full">
                                 +{notification.batchCount - 1} more
                               </span>
                             )}
@@ -410,7 +410,7 @@ const NotificationCenter = ({ isOpen, onClose }) => {
                                 e.stopPropagation();
                                 markAsRead([notification._id]);
                               }}
-                              className="p-1.5 text-neutral-400 hover:text-white hover:bg-neutral-700 rounded-lg transition-colors"
+                              className="p-1.5 text-white/50 hover:text-white hover:bg-white/15 rounded-lg transition-colors"
                               title="Mark as read"
                             >
                               <Check size={12} className="lg:w-[14px] lg:h-[14px]" />
@@ -421,7 +421,7 @@ const NotificationCenter = ({ isOpen, onClose }) => {
                               e.stopPropagation();
                               deleteNotification(notification._id);
                             }}
-                            className="p-1.5 text-neutral-400 hover:text-red-400 hover:bg-neutral-700 rounded-lg transition-colors"
+                            className="p-1.5 text-white/50 hover:text-red-400 hover:bg-white/15 rounded-lg transition-colors"
                             title="Delete"
                           >
                             <Trash2 size={12} className="lg:w-[14px] lg:h-[14px]" />
@@ -453,7 +453,7 @@ const NotificationCenter = ({ isOpen, onClose }) => {
                   <button
                     onClick={() => fetchNotifications(page + 1, false)}
                     disabled={loading}
-                    className="px-4 py-2 bg-neutral-800 text-white rounded-lg hover:bg-neutral-700 transition-colors disabled:opacity-50"
+                    className="px-4 py-2 bg-white/10 text-white rounded-lg hover:bg-white/15 transition-colors disabled:opacity-50"
                   >
                     {loading ? 'Loading...' : 'Load More'}
                   </button>

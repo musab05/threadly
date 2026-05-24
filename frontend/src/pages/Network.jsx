@@ -45,7 +45,7 @@ export default function Network() {
       <div className="min-h-screen bg-black flex items-center justify-center">
         <div className="text-center text-white">
           <h2 className="text-xl font-semibold mb-2">No posts available</h2>
-          <p className="text-gray-400">Follow some users to see their posts in your network.</p>
+          <p className="text-white/50">Follow some users to see their posts in your network.</p>
         </div>
       </div>
     );

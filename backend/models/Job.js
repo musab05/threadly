@@ -21,6 +21,12 @@ const jobSchema = new Schema(
     whatYouDo: { type: String, required: true },
     whatYouGoodAt: { type: String, required: true },
     aboutYou: { type: String, required: true },
+    applyMethod: { 
+      type: String, 
+      enum: ['easy_apply', 'external'], 
+      default: 'easy_apply' 
+    },
+    externalApplyUrl: { type: String },
   },
   { timestamps: true }
 );

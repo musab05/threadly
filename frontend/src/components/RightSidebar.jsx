@@ -43,7 +43,7 @@ const RightSidebar = ({ onCollapsedChange }) => {
     try {
       const response = await axios.get(`${import.meta.env.VITE_API_URL}/jobs`);
       const data = response.data;
-      setJobs(data.slice(0, 2));
+      setJobs(Array.isArray(data) ? data.slice(0, 2) : []);
     } catch (error) {
       console.error('Failed to fetch jobs:', error);
     }
@@ -58,7 +58,7 @@ const RightSidebar = ({ onCollapsedChange }) => {
         }
       });
       const data = response.data;
-      setPosts(data.slice(0, 4));
+      setPosts(Array.isArray(data) ? data.slice(0, 4) : []);
     } catch (error) {
       console.error('Failed to fetch network posts:', error);
     } finally {
@@ -84,10 +84,10 @@ const RightSidebar = ({ onCollapsedChange }) => {
   return (
     <>
       {collapsed ? (
-        <div className={`w-16 bg-black text-white fixed right-0 top-0 h-full flex flex-col items-center py-4 space-y-4 ${notificationOpen ? '-z-10' : 'z-10'}`}>
+        <div className={`w-16 bg-white/5 text-white fixed right-0 top-0 h-full flex flex-col items-center py-4 space-y-4 ${notificationOpen ? '-z-10' : 'z-10'}`}>
           <button
             onClick={() => handleCollapsedChange(false)}
-            className="w-10 h-10 flex items-center justify-center hover:bg-gray-800 rounded transition-colors"
+            className="w-10 h-10 flex items-center justify-center hover:bg-white/10 rounded transition-colors"
           >
             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -101,8 +101,8 @@ const RightSidebar = ({ onCollapsedChange }) => {
           </div>
 
           {jobs.slice(0, 2).map((job, i) => (
-            <div key={job._id} className="w-8 h-8 bg-white rounded flex items-center justify-center">
-              <span className="text-xs font-bold text-black">{job.company.charAt(0)}</span>
+            <div key={job._id} className="w-8 h-8 bg-white/15 rounded flex items-center justify-center">
+              <span className="text-xs font-bold text-white">{job.company.charAt(0)}</span>
             </div>
           ))}
 
@@ -113,7 +113,7 @@ const RightSidebar = ({ onCollapsedChange }) => {
           </div>
 
           {posts.slice(0, 4).map((post, i) => (
-            <div key={post._id} className="w-8 h-8 bg-gray-600 rounded-full flex items-center justify-center">
+            <div key={post._id} className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
               <span className="text-xs font-bold text-white">{post.user.name.charAt(0)}</span>
             </div>
           ))}
@@ -121,13 +121,13 @@ const RightSidebar = ({ onCollapsedChange }) => {
 
         </div>
       ) : (
-        <div className={`w-80 bg-black text-white fixed right-0 top-0 h-full overflow-y-auto ${notificationOpen ? '-z-10' : 'z-10'}`} style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+        <div className={`w-80 bg-white/5 text-white fixed right-0 top-0 h-full overflow-y-auto ${notificationOpen ? '-z-10' : 'z-10'}`} style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
 
           <div className="flex items-center justify-between p-4 pb-0">
             <h2 className="text-lg font-medium text-white">Open Roles</h2>
             <button
               onClick={() => handleCollapsedChange(true)}
-              className="p-2 hover:bg-gray-800 rounded transition-colors"
+              className="p-2 hover:bg-white/10 rounded transition-colors"
             >
               <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -137,18 +137,18 @@ const RightSidebar = ({ onCollapsedChange }) => {
 
 
           <div className="p-4">
-            <div className="bg-gray-800 rounded-lg p-4 space-y-4">
+            <div className="bg-white/10 rounded-lg p-4 space-y-4">
               {jobs.map((job, i) => (
                 <div
                   key={job._id}
-                  className="flex items-start gap-3 cursor-pointer hover:bg-gray-800 p-2 rounded transition-colors"
+                  className="flex items-start gap-3 cursor-pointer hover:bg-white/15 p-2 rounded transition-colors"
                   onClick={() => window.location.href = `/open-roles/job/${job._id}`}
                 >
-                  <div className="w-8 h-8 bg-white rounded flex-shrink-0 flex items-center justify-center">
-                    <span className="text-xs font-bold text-black">{job.company.charAt(0)}</span>
+                  <div className="w-8 h-8 bg-white/15 rounded flex-shrink-0 flex items-center justify-center">
+                    <span className="text-xs font-bold text-white">{job.company.charAt(0)}</span>
                   </div>
                   <div className="flex-1">
-                    <div className="flex items-center gap-2 text-xs text-gray-400 mb-1">
+                    <div className="flex items-center gap-2 text-xs text-white/50 mb-1">
                       <span>{job.company}</span>
                       <span>•</span>
                       <span>{formatTimeAgo(job.createdAt)}</span>
@@ -166,8 +166,8 @@ const RightSidebar = ({ onCollapsedChange }) => {
           <div className="px-4">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-medium text-white">Following</h2>
-              <button className="p-1 hover:bg-gray-800 rounded transition-colors">
-                <svg className="w-4 h-4 fill-current text-gray-400" viewBox="0 0 24 24">
+              <button className="p-1 hover:bg-white/10 rounded transition-colors">
+                <svg className="w-4 h-4 fill-current text-white/50" viewBox="0 0 24 24">
                   <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
                 </svg>
               </button>
@@ -177,20 +177,20 @@ const RightSidebar = ({ onCollapsedChange }) => {
               {posts.map((post, i) => (
                 <div
                   key={post._id}
-                  className="cursor-pointer hover:bg-gray-800 p-2 rounded transition-colors"
+                  className="cursor-pointer hover:bg-white/10 p-2 rounded transition-colors"
                   onClick={() => setSelectedPost(post)}
                 >
                   <div className="flex items-start gap-3 mb-3">
-                    <div className="w-8 h-8 bg-gray-600 rounded-full flex-shrink-0 flex items-center justify-center">
+                    <div className="w-8 h-8 bg-white/20 rounded-full flex-shrink-0 flex items-center justify-center">
                       <span className="text-xs font-bold text-white">{post.user.name.charAt(0)}</span>
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2 text-sm">
                         <span className="text-white font-medium">{post.user.name}</span>
-                        <span className="text-gray-400">•</span>
-                        <span className="text-gray-400 text-xs">{formatTimeAgo(post.createdAt)}</span>
+                        <span className="text-white/50">•</span>
+                        <span className="text-white/50 text-xs">{formatTimeAgo(post.createdAt)}</span>
                       </div>
-                      <div className="text-gray-400 text-xs mt-0.5">
+                      <div className="text-white/50 text-xs mt-0.5">
                         published a new post
                       </div>
                     </div>
@@ -201,7 +201,7 @@ const RightSidebar = ({ onCollapsedChange }) => {
                       {post.content?.replace(/<[^>]*>/g, '').substring(0, 100) || 'No content'}...
                     </div>
                     {post.banner && (
-                      <div className="w-12 h-12 bg-gray-700 rounded mt-2">
+                      <div className="w-12 h-12 bg-white/15 rounded mt-2">
                         <img src={post.banner} alt="Post" className="w-full h-full object-cover rounded" />
                       </div>
                     )}
@@ -215,7 +215,7 @@ const RightSidebar = ({ onCollapsedChange }) => {
           <div className="p-4 pt-8">
             <button
               onClick={() => window.location.href = '/network'}
-              className="w-full flex items-center justify-center gap-2 text-white text-sm py-2 hover:bg-gray-800 rounded transition-colors"
+              className="w-full flex items-center justify-center gap-2 text-white text-sm py-2 hover:bg-white/10 rounded transition-colors"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />

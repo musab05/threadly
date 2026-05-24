@@ -364,10 +364,10 @@ const CreatePost = () => {
         disabled={disabled}
         className={`p-2 rounded border transition-all duration-200 ${
           disabled
-            ? "bg-gray-500 text-gray-300 border-gray-400 cursor-not-allowed"
+            ? "bg-white/15 text-white/40 border-white/20 cursor-not-allowed"
             : isActive
             ? "bg-white text-black border-white"
-            : "bg-black text-white border-white hover:bg-white hover:text-black"
+            : "bg-white/5 text-white border-white/20 hover:bg-white/15 hover:border-white/40"
         }`}
       >
         {children}
@@ -418,7 +418,7 @@ const CreatePost = () => {
       <div className="flex items-center gap-4 mb-4 sm:mb-6">
         <button
           onClick={() => navigate(-1)}
-          className="p-2 hover:bg-neutral-800 rounded-lg transition-colors"
+          className="p-2 hover:bg-white/10 rounded-lg transition-colors"
         >
           <ArrowLeft size={20} className="text-white" />
         </button>
@@ -427,7 +427,7 @@ const CreatePost = () => {
         </h1>
       </div>
       {banner && (
-        <div className="mb-3 sm:mb-4 md:mb-6 border border-white rounded-lg overflow-hidden">
+        <div className="mb-3 sm:mb-4 md:mb-6 border border-white/15 rounded-lg overflow-hidden">
           <div className="flex justify-between items-center p-2 sm:p-3 bg-white/10">
             <span className="text-white text-xs sm:text-sm md:text-base">
               Banner Image
@@ -447,9 +447,9 @@ const CreatePost = () => {
         </div>
       )}
 
-      <div className="border border-white rounded-lg p-2 sm:p-3 lg:p-4 mb-3 sm:mb-4 lg:mb-6 bg-black">
+      <div className="border border-white/15 rounded-lg p-2 sm:p-3 lg:p-4 mb-3 sm:mb-4 lg:mb-6 bg-white/5">
         <div className="flex flex-wrap gap-1 sm:gap-2 items-center pb-2">
-          <div className="flex gap-1 border-r border-white pr-2 mr-2">
+          <div className="flex gap-1 border-r border-white/20 pr-2 mr-2">
             <ToolbarButton
               onClick={() => executeCommand("bold")}
               title="Bold"
@@ -473,7 +473,7 @@ const CreatePost = () => {
             </ToolbarButton>
           </div>
 
-          <div className="flex gap-1 border-r border-white pr-2 mr-2">
+          <div className="flex gap-1 border-r border-white/20 pr-2 mr-2">
             <ToolbarButton
               onClick={() => fileInputRef.current?.click()}
               title={`Insert Images${isUploading ? " - Uploading..." : ""}`}
@@ -483,7 +483,7 @@ const CreatePost = () => {
             </ToolbarButton>
           </div>
 
-          <div className="flex gap-1 border-r border-white pr-2 mr-2">
+          <div className="flex gap-1 border-r border-white/20 pr-2 mr-2">
             <ToolbarButton
               onClick={() => setShowPreview(!showPreview)}
               title="Toggle Preview"
@@ -508,18 +508,18 @@ const CreatePost = () => {
         </div>
 
         <div className={`${expandedToolbar ? "block" : "hidden"} md:block`}>
-          <div className="flex flex-wrap gap-1 sm:gap-2 items-center border-t border-white/20 pt-2 md:border-t-0 md:pt-0">
-            <div className="flex gap-1 border-r border-white pr-2 mr-2">
+          <div className="flex flex-wrap gap-1 sm:gap-2 items-center border-t border-white/15 pt-2 md:border-t-0 md:pt-0">
+            <div className="flex gap-1 border-r border-white/20 pr-2 mr-2">
               <select
                 onChange={(e) => executeCommand("fontSize", e.target.value)}
-                className="p-1 border border-white rounded bg-black text-white text-xs sm:text-sm min-w-0"
+                className="p-1 border border-white/20 rounded bg-white/5 text-white text-xs sm:text-sm min-w-0"
                 defaultValue="3"
               >
                 {fontSizes.map((size) => (
                   <option
                     key={size}
                     value={size}
-                    className="bg-black text-white"
+                    className="bg-white/5 text-white"
                   >
                     {size === "1"
                       ? "Tiny"
@@ -539,13 +539,13 @@ const CreatePost = () => {
               </select>
             </div>
 
-            <div className="flex gap-1 border-r border-white pr-2 mr-2">
+            <div className="flex gap-1 border-r border-white/20 pr-2 mr-2">
               <div className="flex gap-1 flex-wrap">
                 {colors.slice(0, expandedToolbar ? 10 : 5).map((color) => (
                   <button
                     key={color}
                     onClick={() => executeCommand("foreColor", color)}
-                    className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 rounded border border-white hover:scale-110 transition-transform"
+                    className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 rounded border border-white/20 hover:scale-110 transition-transform hover:border-white/30"
                     style={{ backgroundColor: color }}
                     title={`Text Color: ${color}`}
                   />
@@ -553,7 +553,7 @@ const CreatePost = () => {
               </div>
             </div>
 
-            <div className="flex gap-1 border-r border-white pr-2 mr-2">
+            <div className="flex gap-1 border-r border-white/20 pr-2 mr-2">
               <ToolbarButton
                 onClick={() => executeCommand("justifyLeft")}
                 title="Align Left"
@@ -584,7 +584,7 @@ const CreatePost = () => {
               </ToolbarButton>
             </div>
 
-            <div className="flex gap-1 border-r border-white pr-2 mr-2">
+            <div className="flex gap-1 border-r border-white/20 pr-2 mr-2">
               <ToolbarButton
                 onClick={() => executeCommand("insertUnorderedList")}
                 title="Bullet List"
@@ -601,7 +601,7 @@ const CreatePost = () => {
               </ToolbarButton>
             </div>
 
-            <div className="flex gap-1 border-r border-white pr-2 mr-2">
+            <div className="flex gap-1 border-r border-white/20 pr-2 mr-2">
               <ToolbarButton
                 onClick={() => {
                   const url = window.prompt("Enter URL:");
@@ -637,7 +637,7 @@ const CreatePost = () => {
         )}
       </div>
 
-      <div className="min-h-64 sm:min-h-80 md:min-h-96 lg:min-h-[32rem] xl:min-h-[36rem] border border-white rounded bg-black">
+      <div className="min-h-64 sm:min-h-80 md:min-h-96 lg:min-h-[32rem] xl:min-h-[36rem] border border-white/15 rounded bg-black">
         {showPreview ? (
           <div className="p-3 sm:p-4 md:p-5 lg:p-6">
             {banner && (
@@ -693,12 +693,12 @@ const CreatePost = () => {
         <div className="flex gap-2 sm:gap-3">
           <button
             onClick={() => navigate(-1)}
-            className="px-3 sm:px-4 lg:px-6 py-2 border border-white text-white rounded hover:bg-white hover:text-black transition-all duration-200 text-xs sm:text-sm lg:text-base"
+            className="px-3 sm:px-4 lg:px-6 py-2 border border-white/20 text-white rounded hover:bg-white/10 transition-all duration-200 text-xs sm:text-sm lg:text-base"
           >
             Cancel
           </button>
           <button
-            className="px-3 sm:px-4 lg:px-6 py-2 bg-white text-black rounded hover:bg-white/90 transition-all duration-200 flex items-center gap-1 sm:gap-2 disabled:bg-gray-500 disabled:cursor-not-allowed text-xs sm:text-sm lg:text-base"
+            className="px-3 sm:px-4 lg:px-6 py-2 bg-white text-black rounded hover:bg-white/90 transition-all duration-200 flex items-center gap-1 sm:gap-2 disabled:bg-white/20 disabled:cursor-not-allowed text-xs sm:text-sm lg:text-base"
             onClick={handlePublishPost}
             disabled={isUploading}
           >

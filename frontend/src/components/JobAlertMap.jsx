@@ -378,11 +378,11 @@ const JobAlertMap = () => {
     <>
       <div className="min-h-screen bg-black text-white">
 
-        <div className="bg-[#111] border-b border-gray-800 p-6">
+        <div className="bg-black border-b border-white/10 p-6">
           <div className="max-w-7xl mx-auto flex items-center justify-between">
             <div>
               <h1 className="text-2xl font-bold mb-2">Job Locations</h1>
-              <p className="text-gray-400">
+              <p className="text-white/50">
                 {jobs.length} job{jobs.length !== 1 ? 's' : ''} with location
                 data
               </p>
@@ -398,7 +398,7 @@ const JobAlertMap = () => {
 
             <div
               id="job-map-container"
-              className="w-full h-full bg-gray-900"
+              className="w-full h-full bg-black"
             ></div>
 
 
@@ -406,13 +406,13 @@ const JobAlertMap = () => {
               <div className="absolute inset-0 flex items-center justify-center bg-black">
                 <div className="text-center">
                   <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white mx-auto mb-2"></div>
-                  <p className="text-sm text-gray-400">Loading map...</p>
+                  <p className="text-sm text-white/50">Loading map...</p>
                 </div>
               </div>
             )}
 
 
-            <div className="absolute top-4 left-4 bg-[#111] bg-opacity-90 rounded-lg p-4 border border-gray-700">
+            <div className="absolute top-4 left-4 bg-black bg-opacity-90 rounded-lg p-4 border border-white/15">
               <h3 className="text-sm font-semibold mb-3">Job Types</h3>
               <div className="space-y-2">
                 {['All', 'Full-time', 'Part-time', 'Internship', 'Contract'].map(
@@ -426,7 +426,7 @@ const JobAlertMap = () => {
                     >
                       <div className="w-4 h-4 flex items-center justify-center">
                         {type === 'All' && (
-                          <div className="w-3 h-3 rounded-full bg-white border border-gray-400"></div>
+                          <div className="w-3 h-3 rounded-full bg-white border border-white/30"></div>
                         )}
                         {type === 'Full-time' && (
                           <div
@@ -454,7 +454,7 @@ const JobAlertMap = () => {
                         )}
                       </div>
                       <span className={`text-sm ${
-                        selectedJobType === type ? 'text-white font-medium' : 'text-gray-300'
+                        selectedJobType === type ? 'text-white font-medium' : 'text-white/60'
                       }`}>{type}</span>
                     </button>
                   )
@@ -465,14 +465,14 @@ const JobAlertMap = () => {
 
             <button
               onClick={getCurrentLocation}
-              className="absolute bottom-4 left-4 bg-[#111] bg-opacity-90 hover:bg-[#1f1f1f] rounded-lg p-3 border border-gray-700 transition-colors"
+              className="absolute bottom-4 left-4 bg-black bg-opacity-90 hover:bg-white/5 rounded-lg p-3 border border-white/15 transition-colors"
               title="Go to my location"
             >
               <Navigation size={18} className="text-white" />
             </button>
 
 
-            <div className="absolute bottom-4 right-4 bg-[#111] bg-opacity-90 rounded-lg p-4 border border-gray-700">
+            <div className="absolute bottom-4 right-4 bg-black bg-opacity-90 rounded-lg p-4 border border-white/15">
               <div className="flex items-center gap-2">
                 <Briefcase size={16} />
                 <span className="text-sm">

@@ -67,7 +67,7 @@ const MyJobs = () => {
     switch (status) {
       case 'accepted': return 'bg-green-600 text-green-100';
       case 'rejected': return 'bg-red-600 text-red-100';
-      case 'reviewed': return 'bg-blue-600 text-blue-100';
+      case 'reviewed': return 'bg-purple-600 text-purple-100';
       default: return 'bg-yellow-600 text-yellow-100';
     }
   };
@@ -92,13 +92,13 @@ const MyJobs = () => {
           <h1 className="text-2xl font-bold mb-4">My Jobs</h1>
           
   
-          <div className="flex space-x-1 bg-neutral-900 p-1 rounded-lg w-fit">
+          <div className="flex space-x-1 bg-white/5 p-1 rounded-lg w-fit">
             <button
               onClick={() => setActiveTab('applied')}
               className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                 activeTab === 'applied'
                   ? 'bg-white text-black'
-                  : 'text-neutral-400 hover:text-white'
+                  : 'text-white/50 hover:text-white'
               }`}
             >
               Applied Jobs ({appliedJobs.length})
@@ -108,7 +108,7 @@ const MyJobs = () => {
               className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                 activeTab === 'saved'
                   ? 'bg-white text-black'
-                  : 'text-neutral-400 hover:text-white'
+                  : 'text-white/50 hover:text-white'
               }`}
             >
               Saved Jobs ({savedJobs.length})
@@ -126,7 +126,7 @@ const MyJobs = () => {
                 className={`px-3 py-1 rounded-full text-sm ${
                   statusFilter === 'all'
                     ? 'bg-white text-black'
-                    : 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700'
+                    : 'bg-white/10 text-white/60 hover:bg-white/15'
                 }`}
               >
                 All ({appliedJobs.length})
@@ -136,7 +136,7 @@ const MyJobs = () => {
                 className={`px-3 py-1 rounded-full text-sm ${
                   statusFilter === 'pending'
                     ? 'bg-white text-black'
-                    : 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700'
+                    : 'bg-white/10 text-white/60 hover:bg-white/15'
                 }`}
               >
                 Pending ({appliedJobs.filter(app => app.status === 'pending').length})
@@ -146,7 +146,7 @@ const MyJobs = () => {
                 className={`px-3 py-1 rounded-full text-sm ${
                   statusFilter === 'accepted'
                     ? 'bg-white text-black'
-                    : 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700'
+                    : 'bg-white/10 text-white/60 hover:bg-white/15'
                 }`}
               >
                 Accepted ({appliedJobs.filter(app => app.status === 'accepted').length})
@@ -156,7 +156,7 @@ const MyJobs = () => {
                 className={`px-3 py-1 rounded-full text-sm ${
                   statusFilter === 'rejected'
                     ? 'bg-white text-black'
-                    : 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700'
+                    : 'bg-white/10 text-white/60 hover:bg-white/15'
                 }`}
               >
                 Rejected ({appliedJobs.filter(app => app.status === 'rejected').length})
@@ -167,10 +167,10 @@ const MyJobs = () => {
             {filteredAppliedJobs.length === 0 ? (
               <div className="text-center py-12">
                 <h3 className="text-lg font-medium text-white mb-2">No applications found</h3>
-                <p className="text-neutral-400 mb-4">Start applying to jobs to see them here</p>
+                <p className="text-white/50 mb-4">Start applying to jobs to see them here</p>
                 <Link
                   to="/open-roles"
-                  className="px-4 py-2 bg-white text-black rounded-lg hover:bg-neutral-200 transition-colors"
+                  className="px-4 py-2 bg-white text-black rounded-lg hover:bg-white/90 transition-colors"
                 >
                   Browse Jobs
                 </Link>
@@ -178,7 +178,7 @@ const MyJobs = () => {
             ) : (
               <div className="space-y-4">
                 {filteredAppliedJobs.map((application) => (
-                  <div key={application._id} className="bg-black border border-white rounded-lg p-6">
+                  <div key={application._id} className="bg-white/5 border border-white/10 rounded-lg p-6">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <div className="flex items-center space-x-3 mb-2">
@@ -187,21 +187,21 @@ const MyJobs = () => {
                           </div>
                           <div>
                             <h3 className="text-lg font-semibold">{application.job.title}</h3>
-                            <p className="text-neutral-400">{application.job.company}</p>
+                            <p className="text-white/50">{application.job.company}</p>
                           </div>
                         </div>
 
                         <div className="flex items-center space-x-4 mb-3">
                           <div className="flex items-center space-x-1">
-                            <MapPin size={14} className="text-neutral-400" />
-                            <span className="text-sm text-neutral-400">{application.job.location}</span>
+                            <MapPin size={14} className="text-white/50" />
+                            <span className="text-sm text-white/50">{application.job.location}</span>
                           </div>
-                          <span className="text-sm text-neutral-400">
+                          <span className="text-sm text-white/50">
                             Applied {new Date(application.createdAt).toLocaleDateString()}
                           </span>
                         </div>
 
-                        <p className="text-sm text-neutral-300 mb-4 line-clamp-2">
+                        <p className="text-sm text-white/60 mb-4 line-clamp-2">
                           {application.job.whatYouDo || application.job.description}
                         </p>
                       </div>
@@ -213,7 +213,7 @@ const MyJobs = () => {
                         </div>
                         <Link
                           to={`/open-roles/job/${application.job._id}`}
-                          className="px-3 py-1 bg-white text-black rounded text-sm hover:bg-neutral-200 transition-colors"
+                          className="px-3 py-1 bg-white text-black rounded text-sm hover:bg-white/90 transition-colors"
                         >
                           View Job
                         </Link>
@@ -232,10 +232,10 @@ const MyJobs = () => {
             {savedJobs.length === 0 ? (
               <div className="text-center py-12">
                 <h3 className="text-lg font-medium text-white mb-2">No saved jobs yet</h3>
-                <p className="text-neutral-400 mb-4">Save jobs you're interested in to view them here</p>
+                <p className="text-white/50 mb-4">Save jobs you're interested in to view them here</p>
                 <Link
                   to="/open-roles"
-                  className="px-4 py-2 bg-white text-black rounded-lg hover:bg-neutral-200 transition-colors"
+                  className="px-4 py-2 bg-white text-black rounded-lg hover:bg-white/90 transition-colors"
                 >
                   Browse Jobs
                 </Link>
@@ -243,10 +243,10 @@ const MyJobs = () => {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {savedJobs.map((job) => (
-                  <div key={job._id} className="bg-black rounded-lg p-6 border border-white relative">
+                  <div key={job._id} className="bg-white/5 rounded-lg p-6 border border-white/10 relative">
                     <button
                       onClick={() => handleUnsave(job._id)}
-                      className="absolute top-4 right-4 p-1 text-neutral-400 hover:text-white transition-colors"
+                      className="absolute top-4 right-4 p-1 text-white/50 hover:text-white transition-colors"
                     >
                       ×
                     </button>
@@ -257,22 +257,29 @@ const MyJobs = () => {
                       </div>
                       <div>
                         <h3 className="font-semibold text-lg">{job.title}</h3>
-                        <p className="text-neutral-400">{job.company}</p>
+                        <p className="text-white/50">{job.company}</p>
                       </div>
                     </div>
 
                     <div className="flex items-center space-x-2 mb-4">
-                      <MapPin size={14} className="text-neutral-400" />
-                      <span className="text-sm text-neutral-400">{job.location}</span>
+                      <MapPin size={14} className="text-white/50" />
+                      <span className="text-sm text-white/50">{job.location}</span>
                     </div>
+                    {job.applyMethod !== 'external' && (
+                      <div className="mb-4">
+                        <span className="inline-flex items-center text-purple-400 bg-purple-400/10 px-1.5 py-1 rounded text-[10px] font-semibold">
+                          <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 mr-0.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> Easy Apply
+                        </span>
+                      </div>
+                    )}
 
-                    <p className="text-sm text-neutral-300 mb-4 line-clamp-3">
+                    <p className="text-sm text-white/60 mb-4 line-clamp-3">
                       {job.whatYouDo || job.description || 'No description available'}
                     </p>
 
                     <Link
                       to={`/open-roles/job/${job._id}`}
-                      className="w-full px-4 py-2 bg-white text-black rounded-lg hover:bg-neutral-200 transition-colors text-center block"
+                      className="w-full px-4 py-2 bg-white text-black rounded-lg hover:bg-white/90 transition-colors text-center block"
                     >
                       View Details
                     </Link>

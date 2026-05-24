@@ -271,7 +271,7 @@ const ProfilePage = () => {
   if (!profileData) {
     return (
       <div className="flex justify-center items-center h-64 bg-black">
-        <div className="w-12 h-12 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-12 h-12 border-4 border-white/30 border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -281,7 +281,7 @@ const ProfilePage = () => {
       onClick={() => onClick(id)}
       className={`px-3 sm:px-4 py-2 font-medium transition-all duration-200 border-b-2 text-sm sm:text-base whitespace-nowrap ${isActive
         ? 'text-white border-white'
-        : 'text-neutral-400 border-transparent hover:text-white hover:border-neutral-600'
+        : 'text-white/50 border-transparent hover:text-white hover:border-white/20'
         }`}
     >
       {label}
@@ -289,9 +289,9 @@ const ProfilePage = () => {
   );
 
   const SkillItem = ({ skill }) => (
-    <div className="flex justify-between items-center p-2 sm:p-3 bg-neutral-800 border border-neutral-700 rounded-lg hover:border-neutral-600 transition-colors">
+    <div className="flex justify-between items-center p-2 sm:p-3 bg-white/10 border border-white/15 rounded-lg hover:border-white/20 transition-colors">
       <span className="text-white font-medium text-sm sm:text-base truncate mr-2">{skill.name}</span>
-      <div className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm text-neutral-400 flex-shrink-0">
+      <div className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm text-white/50 flex-shrink-0">
         <Users size={12} className="sm:w-3.5 sm:h-3.5" />
         <span>{skill.endorsements}</span>
       </div>
@@ -310,7 +310,7 @@ const ProfilePage = () => {
     };
 
     return (
-      <div className="break-inside-avoid bg-neutral-900 border border-neutral-800 rounded-xl sm:rounded-2xl overflow-hidden hover:transform hover:scale-[1.02] transition-all duration-300 shadow-lg hover:shadow-xl">
+      <div className="break-inside-avoid bg-white/5 border border-white/10 rounded-xl sm:rounded-2xl overflow-hidden hover:transform hover:scale-[1.02] transition-all duration-300 shadow-lg hover:shadow-xl">
         {post.image && (
           <div className="relative group">
             <img
@@ -332,7 +332,7 @@ const ProfilePage = () => {
         )}
 
         <div className="p-3 sm:p-4">
-          <p className="text-neutral-200 leading-relaxed text-xs sm:text-sm mb-3 sm:mb-4">
+          <p className="text-white/80 leading-relaxed text-xs sm:text-sm mb-3 sm:mb-4">
             {getPreviewContent(post.content)}
           </p>
 
@@ -347,13 +347,13 @@ const ProfilePage = () => {
                 <span className="text-white text-xs sm:text-sm font-medium truncate">
                   {getDisplayName()}
                 </span>
-                <span className="text-neutral-400 text-xs">
+                <span className="text-white/50 text-xs">
                   {post.timestamp}
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 sm:gap-3 text-xs text-neutral-400 ml-2">
+            <div className="flex items-center gap-2 sm:gap-3 text-xs text-white/50 ml-2">
               {isOwnProfile && (
                 <>
                   <button
@@ -493,11 +493,11 @@ const ProfilePage = () => {
 
   const getStatusBadge = () => {
     const statusColors = {
-      student: 'bg-neutral-600 text-white',
-      employed: 'bg-neutral-700 text-white',
-      looking: 'bg-neutral-500 text-white',
-      freelancer: 'bg-neutral-800 text-white',
-      hiring: 'bg-black text-white border border-neutral-600',
+      student: 'bg-white/20 text-white',
+      employed: 'bg-white/15 text-white',
+      looking: 'bg-white/30 text-white',
+      freelancer: 'bg-white/10 text-white',
+      hiring: 'bg-black text-white border border-white/20',
     };
 
     const statusText = {
@@ -509,7 +509,7 @@ const ProfilePage = () => {
     };
 
     return (
-      <div className={`px-2 py-1 rounded-full text-xs ${statusColors[profileData.status] || 'bg-neutral-500 text-white'}`}>
+      <div className={`px-2 py-1 rounded-full text-xs ${statusColors[profileData.status] || 'bg-white/30 text-white'}`}>
         {statusText[profileData.status] || profileData.status}
       </div>
     );
@@ -518,7 +518,7 @@ const ProfilePage = () => {
   const getConnectionButton = () => {
     if (connectionLoading) {
       return (
-        <button className="px-4 py-2 bg-neutral-700 text-neutral-400 rounded-lg cursor-not-allowed">
+        <button className="px-4 py-2 bg-white/15 text-white/50 rounded-lg cursor-not-allowed">
           Loading...
         </button>
       );
@@ -526,7 +526,7 @@ const ProfilePage = () => {
 
     if (connectionStatus?.areConnected) {
       return (
-        <button className="px-4 py-2 bg-neutral-800 text-white border border-neutral-600 rounded-lg hover:bg-neutral-700 transition-colors flex items-center gap-2">
+        <button className="px-4 py-2 bg-white/10 text-white border border-white/20 rounded-lg hover:bg-white/15 transition-colors flex items-center gap-2">
           <UserCheck size={16} />
           Connected
         </button>
@@ -536,7 +536,7 @@ const ProfilePage = () => {
     if (connectionStatus?.pendingConnection) {
       const isRequester = connectionStatus.pendingConnection.isRequester;
       return (
-        <button className="px-4 py-2 bg-neutral-700 text-neutral-300 rounded-lg cursor-not-allowed flex items-center gap-2">
+        <button className="px-4 py-2 bg-white/15 text-white/60 rounded-lg cursor-not-allowed flex items-center gap-2">
           <Clock size={16} />
           {isRequester ? 'Request Sent' : 'Request Received'}
         </button>
@@ -546,7 +546,7 @@ const ProfilePage = () => {
     return (
       <button
         onClick={handleConnectionRequest}
-        className="px-4 py-2 bg-white text-black rounded-lg hover:bg-neutral-200 transition-colors flex items-center gap-2"
+        className="px-4 py-2 bg-white text-black rounded-lg hover:bg-white/90 transition-colors flex items-center gap-2"
       >
         <UserPlus size={16} />
         Connect
@@ -575,7 +575,7 @@ const ProfilePage = () => {
     <div className="min-h-screen bg-black text-white">
       {deleteModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-black border border-white rounded-lg p-6 w-96">
+          <div className="bg-white/5 border border-white/15 rounded-lg p-6 w-96">
             <h3 className="text-lg font-semibold mb-4 text-white">Delete Post</h3>
             <p className="text-white mb-4">
               Are you sure you want to delete this post? This action cannot be undone.
@@ -583,7 +583,7 @@ const ProfilePage = () => {
             <div className="flex justify-end space-x-2">
               <button
                 onClick={() => setDeleteModal(null)}
-                className="px-4 py-2 text-white hover:bg-neutral-800 border border-neutral-600 rounded transition-colors"
+                className="px-4 py-2 text-white hover:bg-white/10 border border-white/20 rounded transition-colors"
               >
                 Cancel
               </button>
@@ -613,7 +613,7 @@ const ProfilePage = () => {
       )}
       <div className={`relative ${notificationOpen ? '-z-10' : ''}`}>
         <div
-          className="h-48 sm:h-56 md:h-64 lg:h-72 bg-gradient-to-r from-neutral-900 to-neutral-700"
+          className="h-48 sm:h-56 md:h-64 lg:h-72 bg-gradient-to-r from-purple-900/50 to-black"
           style={{
             backgroundImage: `url(${profileData.coverPhoto})`,
             backgroundSize: 'cover',
@@ -644,17 +644,17 @@ const ProfilePage = () => {
                     </h1>
                     <div className="flex items-center gap-2">
                       {getAccountTypeIcon()}
-                      <span className="text-xs sm:text-sm text-neutral-400 capitalize">
+                      <span className="text-xs sm:text-sm text-white/50 capitalize">
                         {profileData.accountType}
                       </span>
                     </div>
                   </div>
 
-                  <p className="text-base sm:text-lg md:text-xl text-neutral-300 mb-2">
+                  <p className="text-base sm:text-lg md:text-xl text-white/60 mb-2">
                     {getHeadline()}
                   </p>
 
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm text-neutral-400 mb-2">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm text-white/50 mb-2">
                     {isCompany ? (
                       <>
                         {companyIndustry && (
@@ -696,10 +696,10 @@ const ProfilePage = () => {
                         onClick={handleFollowToggle}
                         disabled={followLoading}
                         className={`px-4 sm:px-6 py-2 rounded-lg font-medium transition-all duration-200 text-sm sm:text-base ${followLoading
-                          ? 'bg-neutral-700 text-neutral-400 cursor-not-allowed'
+                          ? 'bg-white/15 text-white/50 cursor-not-allowed'
                           : isFollowing
-                            ? 'bg-neutral-800 text-white border border-neutral-600 hover:bg-neutral-700'
-                            : 'bg-white text-black hover:bg-neutral-200'
+                            ? 'bg-white/10 text-white border border-white/20 hover:bg-white/15'
+                            : 'bg-white text-black hover:bg-white/90'
                           }`}
                       >
                         {followLoading ? 'Loading...' : isFollowing ? 'Following' : 'Follow'}
@@ -714,7 +714,7 @@ const ProfilePage = () => {
                       {!isCompany && (
                         <button
                           onClick={() => navigate('/inbox', { state: { startConversationWith: profileData } })}
-                          className="px-3 sm:px-4 py-2 border border-white rounded-lg text-white hover:bg-white hover:text-black transition-all duration-200 text-sm sm:text-base"
+                          className="px-3 sm:px-4 py-2 border border-white/20 rounded-lg text-white hover:bg-white/10 transition-all duration-200 text-sm sm:text-base"
                         >
                           Message
                         </button>
@@ -725,7 +725,7 @@ const ProfilePage = () => {
                           href={companyWebsite}
                           target="_blank"
                           rel="noreferrer"
-                          className="px-3 sm:px-4 py-2 border border-white rounded-lg text-white hover:bg-white hover:text-black transition-all duration-200 text-sm sm:text-base text-center"
+                          className="px-3 sm:px-4 py-2 border border-white/20 rounded-lg text-white hover:bg-white/10 transition-all duration-200 text-sm sm:text-base text-center"
                         >
                           Visit Website
                         </a>
@@ -734,15 +734,22 @@ const ProfilePage = () => {
                   )}
 
                   <div className="flex gap-2">
+                    <button
+                      onClick={() => navigate(`/career-timeline/${profileData.username}`)}
+                      className="p-2 border border-white/20 rounded-lg text-white/50 hover:text-white hover:border-white transition-all duration-200 self-center sm:self-auto"
+                      title="View Career Timeline"
+                    >
+                      <Clock size={18} className="sm:w-5 sm:h-5" />
+                    </button>
                     {isOwnProfile && (
                       <button
                         onClick={() => navigate('/profile-settings')}
-                        className="p-2 border border-neutral-600 rounded-lg text-neutral-400 hover:text-white hover:border-white transition-all duration-200 self-center sm:self-auto"
+                        className="p-2 border border-white/20 rounded-lg text-white/50 hover:text-white hover:border-white transition-all duration-200 self-center sm:self-auto"
                       >
                         <Settings size={18} className="sm:w-5 sm:h-5" />
                       </button>
                     )}
-                    <button className="p-2 border border-neutral-600 rounded-lg text-neutral-400 hover:text-white hover:border-white transition-all duration-200 self-center sm:self-auto">
+                    <button className="p-2 border border-white/20 rounded-lg text-white/50 hover:text-white hover:border-white transition-all duration-200 self-center sm:self-auto">
                       <Share size={18} className="sm:w-5 sm:h-5" />
                     </button>
                   </div>
@@ -751,12 +758,12 @@ const ProfilePage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:flex sm:items-center gap-4 sm:gap-6 mt-4 sm:mt-6 pb-4 sm:pb-6 border-b border-neutral-800">
+          <div className="grid grid-cols-2 sm:flex sm:items-center gap-4 sm:gap-6 mt-4 sm:mt-6 pb-4 sm:pb-6 border-b border-white/10">
             <div className="text-center">
               <div className="text-lg sm:text-xl md:text-2xl font-bold text-white">
                 {socialStats?.connectionsCount || 0}+
               </div>
-              <div className="text-xs sm:text-sm text-neutral-400">Connections</div>
+              <div className="text-xs sm:text-sm text-white/50">Connections</div>
             </div>
 
             <div className="text-center">
@@ -765,7 +772,7 @@ const ProfilePage = () => {
                   ? (companyEmployees?.length || 0)
                   : (socialStats?.followersCount || 0).toLocaleString()}
               </div>
-              <div className="text-xs sm:text-sm text-neutral-400">
+              <div className="text-xs sm:text-sm text-white/50">
                 {isCompany ? 'Employees' : 'Followers'}
               </div>
             </div>
@@ -776,7 +783,7 @@ const ProfilePage = () => {
                   ? (profileData.listings?.length || 0)
                   : (socialStats?.followingCount || 0)}
               </div>
-              <div className="text-xs sm:text-sm text-neutral-400">
+              <div className="text-xs sm:text-sm text-white/50">
                 {isCompany ? 'Listings' : 'Following'}
               </div>
             </div>
@@ -785,7 +792,7 @@ const ProfilePage = () => {
               <div className="text-lg sm:text-xl md:text-2xl font-bold text-white">
                 {socialStats?.postsCount || profileData.posts?.length || 0}
               </div>
-              <div className="text-xs sm:text-sm text-neutral-400">Posts</div>
+              <div className="text-xs sm:text-sm text-white/50">Posts</div>
             </div>
           </div>
         </div>
@@ -794,9 +801,9 @@ const ProfilePage = () => {
       <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-6 sm:py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
           <div className="lg:col-span-1 space-y-4 sm:space-y-6">
-            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-4 sm:p-6">
+            <div className="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6">
               <h3 className="text-lg sm:text-xl font-bold text-white mb-3 sm:mb-4">About</h3>
-              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed mb-3 sm:mb-4">
+              <p className="text-sm sm:text-base text-white/60 leading-relaxed mb-3 sm:mb-4">
                 {isCompany
                   ? profileData.companyProfile?.description || profileData.bio || 'No description available.'
                   : profileData.bio || 'No bio available.'}
@@ -805,36 +812,36 @@ const ProfilePage = () => {
                 {isCompany ? (
                   <>
                     {companyWebsite && (
-                      <div className="flex items-center gap-2 text-neutral-400">
+                      <div className="flex items-center gap-2 text-white/50">
                         <ExternalLink size={14} className="sm:w-4 sm:h-4 flex-shrink-0" />
                         <a
                           href={companyWebsite}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-neutral-300 hover:underline break-all"
+                          className="text-white/60 hover:underline break-all"
                         >
                           {companyWebsite}
                         </a>
                       </div>
                     )}
                     {companyFounded && (
-                      <div className="flex items-center gap-2 text-neutral-400">
+                      <div className="flex items-center gap-2 text-white/50">
                         <Calendar size={14} className="sm:w-4 sm:h-4 flex-shrink-0" />
                         <span>Founded {companyFounded}</span>
                       </div>
                     )}
-                    <div className="flex items-center gap-2 text-neutral-400">
+                    <div className="flex items-center gap-2 text-white/50">
                       <Users size={14} className="sm:w-4 sm:h-4 flex-shrink-0" />
                       <span>{companyEmployees?.length || 0} employees</span>
                     </div>
                   </>
                 ) : (
                   <>
-                    <div className="flex items-center gap-2 text-neutral-400">
+                    <div className="flex items-center gap-2 text-white/50">
                       <Mail size={14} className="sm:w-4 sm:h-4 flex-shrink-0" />
                       <span className="break-all">{profileData.email}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-neutral-400">
+                    <div className="flex items-center gap-2 text-white/50">
                       <Calendar size={14} className="sm:w-4 sm:h-4 flex-shrink-0" />
                       <span>
                         Joined{' '}
@@ -845,7 +852,7 @@ const ProfilePage = () => {
                       </span>
                     </div>
                     {profileData.profession && (
-                      <div className="flex items-center gap-2 text-neutral-400">
+                      <div className="flex items-center gap-2 text-white/50">
                         <Target size={14} className="sm:w-4 sm:h-4 flex-shrink-0" />
                         <span>{profileData.profession}</span>
                       </div>
@@ -856,7 +863,7 @@ const ProfilePage = () => {
             </div>
 
             {!isCompany && (
-              <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-4 sm:p-6">
+              <div className="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6">
                 <div className="flex items-center justify-between mb-3 sm:mb-4">
                   <h3 className="text-lg sm:text-xl font-bold text-white">Skills</h3>
                 </div>
@@ -867,7 +874,7 @@ const ProfilePage = () => {
                     ))
                   ) : (
                     <div className="col-span-full">
-                      <p className="text-neutral-400 text-center text-sm">No skills added yet</p>
+                      <p className="text-white/50 text-center text-sm">No skills added yet</p>
                     </div>
                   )}
                 </div>
@@ -875,23 +882,23 @@ const ProfilePage = () => {
             )}
 
             {!isCompany && validCertifications.length > 0 && (
-              <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-4 sm:p-6">
+              <div className="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6">
                 <div className="flex items-center justify-between mb-3 sm:mb-4">
                   <h3 className="text-lg sm:text-xl font-bold text-white">Certifications</h3>
-                  <button className="text-neutral-400 hover:text-white">
+                  <button className="text-white/50 hover:text-white">
                     <Plus size={18} className="sm:w-5 sm:h-5" />
                   </button>
                 </div>
                 <div className="space-y-4">
                   {validCertifications.map((cert, index) => (
                     <div key={index} className="flex items-start gap-3">
-                      <div className="bg-neutral-800 p-2 rounded-lg flex-shrink-0">
+                      <div className="bg-white/10 p-2 rounded-lg flex-shrink-0">
                         <Award size={16} className="sm:w-5 sm:h-5 text-white" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <h4 className="font-semibold text-white text-sm sm:text-base">{cert.name || '—'}</h4>
-                        <p className="text-xs sm:text-sm text-neutral-400">{cert.issuer || '—'}</p>
-                        <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 mt-1 text-xs text-neutral-500">
+                        <p className="text-xs sm:text-sm text-white/50">{cert.issuer || '—'}</p>
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 mt-1 text-xs text-white/40">
                           <span>{cert.date ? String(cert.date).slice(0, 10) : '—'}</span>
                           <span className="hidden sm:inline">•</span>
                           <span className="break-all">{cert.credentialId || '—'}</span>
@@ -905,8 +912,8 @@ const ProfilePage = () => {
           </div>
 
           <div className="lg:col-span-2 space-y-4 sm:space-y-6">
-            <div className="bg-neutral-900 border border-neutral-800 rounded-xl">
-              <div className="flex items-center border-b border-neutral-800 px-3 sm:px-6 overflow-x-auto">
+            <div className="bg-white/5 border border-white/10 rounded-xl">
+              <div className="flex items-center border-b border-white/10 px-3 sm:px-6 overflow-x-auto">
                 <TabButton
                   id="posts"
                   label="Posts"
@@ -954,13 +961,13 @@ const ProfilePage = () => {
                   <div>
                     {isOwnProfile && (
                       <div className="mb-4 sm:mb-6">
-                        <div className="bg-black border border-neutral-700 rounded-xl p-3 sm:p-4 flex items-center gap-3 sm:gap-4">
+                        <div className="bg-white/5 border border-white/15 rounded-xl p-3 sm:p-4 flex items-center gap-3 sm:gap-4">
                           <img
                             src={profileData.profilePicture}
                             alt="Your avatar"
                             className="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover flex-shrink-0"
                           />
-                          <button className="flex-1 text-left px-3 sm:px-4 py-2 sm:py-3 bg-neutral-900 border border-neutral-700 rounded-full text-neutral-400 hover:border-neutral-600 transition-colors text-sm sm:text-base">
+                          <button className="flex-1 text-left px-3 sm:px-4 py-2 sm:py-3 bg-white/5 border border-white/15 rounded-full text-white/50 hover:border-white/20 transition-colors text-sm sm:text-base">
                             Share your thoughts...
                           </button>
                         </div>
@@ -982,17 +989,17 @@ const ProfilePage = () => {
                               <button
                                 onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                                 disabled={currentPage === 1}
-                                className="px-3 py-1 bg-neutral-800 text-white rounded disabled:opacity-50"
+                                className="px-3 py-1 bg-white/10 text-white rounded disabled:opacity-50"
                               >
                                 Previous
                               </button>
-                              <span className="px-3 py-1 text-neutral-400">
+                              <span className="px-3 py-1 text-white/50">
                                 {currentPage} of {Math.ceil(profileData.posts.length / 6)}
                               </span>
                               <button
                                 onClick={() => setCurrentPage(prev => Math.min(prev + 1, Math.ceil(profileData.posts.length / 6)))}
                                 disabled={currentPage === Math.ceil(profileData.posts.length / 6)}
-                                className="px-3 py-1 bg-neutral-800 text-white rounded disabled:opacity-50"
+                                className="px-3 py-1 bg-white/10 text-white rounded disabled:opacity-50"
                               >
                                 Next
                               </button>
@@ -1001,7 +1008,7 @@ const ProfilePage = () => {
                         )}
                       </>
                     ) : (
-                      <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-4 sm:p-6 text-center text-neutral-400 text-sm sm:text-base">
+                      <div className="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 text-center text-white/50 text-sm sm:text-base">
                         No posts available
                       </div>
                     )}
@@ -1013,19 +1020,19 @@ const ProfilePage = () => {
                     {Array.isArray(profileData.listings) && profileData.listings.length > 0 ? (
                       <div className="space-y-3 sm:space-y-4">
                         {profileData.listings.map((listing, i) => (
-                          <div key={i} className="bg-neutral-900 border border-neutral-800 rounded-xl p-3 sm:p-4">
+                          <div key={i} className="bg-white/5 border border-white/10 rounded-xl p-3 sm:p-4">
                             <h4 className="font-semibold text-white text-sm sm:text-base">{listing.title}</h4>
-                            <p className="text-neutral-400 text-xs sm:text-sm">
+                            <p className="text-white/50 text-xs sm:text-sm">
                               {listing.company || companyName} • {listing.type}
                             </p>
-                            <div className="text-neutral-500 text-xs mt-2">
+                            <div className="text-white/40 text-xs mt-2">
                               Posted {listing.postedAt ? String(listing.postedAt).slice(0, 10) : '—'}
                             </div>
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-4 sm:p-6 text-center text-neutral-400 text-sm sm:text-base">
+                      <div className="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 text-center text-white/50 text-sm sm:text-base">
                         No job listings available
                       </div>
                     )}
@@ -1036,7 +1043,7 @@ const ProfilePage = () => {
                   <div className="space-y-3 sm:space-y-4">
                     {companyEmployees && companyEmployees.length > 0 ? (
                       companyEmployees.map((emp, idx) => (
-                        <div key={emp._id || emp.id || idx} className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 bg-neutral-900 border border-neutral-800 rounded-xl">
+                        <div key={emp._id || emp.id || idx} className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 bg-white/5 border border-white/10 rounded-xl">
                           <img
                             src={emp.profilePicture || '/placeholder.png'}
                             alt={emp.name || emp.fullName || 'Employee'}
@@ -1046,14 +1053,14 @@ const ProfilePage = () => {
                             <div className="font-medium text-white text-sm sm:text-base">
                               {emp.name || emp.fullName || emp.email || '—'}
                             </div>
-                            <div className="text-xs sm:text-sm text-neutral-400 truncate">
+                            <div className="text-xs sm:text-sm text-white/50 truncate">
                               {emp.profession || emp.headline || '—'}
                             </div>
                           </div>
                         </div>
                       ))
                     ) : (
-                      <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-4 sm:p-6 text-center text-neutral-400 text-sm sm:text-base">
+                      <div className="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 text-center text-white/50 text-sm sm:text-base">
                         No employees listed
                       </div>
                     )}
@@ -1064,18 +1071,18 @@ const ProfilePage = () => {
                   <div className="space-y-4 sm:space-y-6">
                     {validExperience.length > 0 ? (
                       validExperience.map((exp, index) => (
-                        <div key={index} className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-neutral-800 last:border-b-0">
-                          <div className="bg-neutral-800 p-2 sm:p-3 rounded-lg flex-shrink-0 self-start">
+                        <div key={index} className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-white/10 last:border-b-0">
+                          <div className="bg-white/10 p-2 sm:p-3 rounded-lg flex-shrink-0 self-start">
                             <Briefcase size={20} className="sm:w-6 sm:h-6 text-white" />
                           </div>
                           <div className="flex-1 min-w-0">
                             <h4 className="text-lg sm:text-xl font-semibold text-white">
                               {exp.title || '—'}
                             </h4>
-                            <p className="text-base sm:text-lg text-neutral-300 mb-1">
+                            <p className="text-base sm:text-lg text-white/60 mb-1">
                               {exp.company || '—'}
                             </p>
-                            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm text-neutral-400 mb-2 sm:mb-3">
+                            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm text-white/50 mb-2 sm:mb-3">
                               <div className="flex items-center gap-1">
                                 <Clock size={12} className="sm:w-3.5 sm:h-3.5" />
                                 <span>
@@ -1091,14 +1098,14 @@ const ProfilePage = () => {
                                 </div>
                               )}
                             </div>
-                            <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
+                            <p className="text-sm sm:text-base text-white/60 leading-relaxed">
                               {exp.description || '—'}
                             </p>
                           </div>
                         </div>
                       ))
                     ) : (
-                      <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-4 sm:p-6 text-center text-neutral-400 text-sm sm:text-base">
+                      <div className="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 text-center text-white/50 text-sm sm:text-base">
                         No work experience available
                       </div>
                     )}
@@ -1109,18 +1116,18 @@ const ProfilePage = () => {
                   <div className="space-y-4 sm:space-y-6">
                     {validEducation.length > 0 ? (
                       validEducation.map((edu, index) => (
-                        <div key={index} className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-neutral-800 last:border-b-0">
-                          <div className="bg-neutral-800 p-2 sm:p-3 rounded-lg flex-shrink-0 self-start">
+                        <div key={index} className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-white/10 last:border-b-0">
+                          <div className="bg-white/10 p-2 sm:p-3 rounded-lg flex-shrink-0 self-start">
                             <GraduationCap size={20} className="sm:w-6 sm:h-6 text-white" />
                           </div>
                           <div className="flex-1 min-w-0">
                             <h4 className="text-lg sm:text-xl font-semibold text-white">
                               {edu.institution || '—'}
                             </h4>
-                            <p className="text-base sm:text-lg text-neutral-300 mb-1">
+                            <p className="text-base sm:text-lg text-white/60 mb-1">
                               {edu.degree || '—'} {edu.fieldOfStudy && `in ${edu.fieldOfStudy}`}
                             </p>
-                            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm text-neutral-400 mb-2 sm:mb-3">
+                            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm text-white/50 mb-2 sm:mb-3">
                               <div className="flex items-center gap-1">
                                 <Clock size={12} className="sm:w-3.5 sm:h-3.5" />
                                 <span>
@@ -1136,14 +1143,14 @@ const ProfilePage = () => {
                                 </div>
                               )}
                             </div>
-                            <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
+                            <p className="text-sm sm:text-base text-white/60 leading-relaxed">
                               {edu.description || '—'}
                             </p>
                           </div>
                         </div>
                       ))
                     ) : (
-                      <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-4 sm:p-6 text-center text-neutral-400 text-sm sm:text-base">
+                      <div className="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 text-center text-white/50 text-sm sm:text-base">
                         Education information not available
                       </div>
                     )}

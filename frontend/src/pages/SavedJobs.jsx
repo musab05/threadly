@@ -53,17 +53,17 @@ const SavedJobs = () => {
       <div className="max-w-7xl mx-auto px-4 py-6">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-2xl font-bold">Saved Jobs</h1>
-          <p className="text-neutral-400">{savedJobs.length} jobs saved</p>
+          <p className="text-white/50">{savedJobs.length} jobs saved</p>
         </div>
 
         {savedJobs.length === 0 ? (
           <div className="text-center py-12">
-            <Bookmark className="w-16 h-16 text-neutral-600 mx-auto mb-4" />
+            <Bookmark className="w-16 h-16 text-white/30 mx-auto mb-4" />
             <h3 className="text-lg font-medium text-white mb-2">No saved jobs yet</h3>
-            <p className="text-neutral-400 mb-4">Start saving jobs you're interested in to view them here</p>
+            <p className="text-white/50 mb-4">Start saving jobs you're interested in to view them here</p>
             <Link
               to="/open-roles"
-              className="px-4 py-2 bg-white text-black rounded-lg hover:bg-neutral-200 transition-colors"
+              className="px-4 py-2 bg-white text-black rounded-lg hover:bg-white/90 transition-colors"
             >
               Browse Jobs
             </Link>
@@ -71,10 +71,10 @@ const SavedJobs = () => {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {savedJobs.map((job) => (
-              <div key={job._id} className="bg-neutral-900 rounded-lg p-6 border border-neutral-800 relative">
+              <div key={job._id} className="bg-white/5 rounded-lg p-6 border border-white/10 relative">
                 <button
                   onClick={() => handleUnsave(job._id)}
-                  className="absolute top-4 right-4 p-1 text-neutral-400 hover:text-white transition-colors"
+                  className="absolute top-4 right-4 p-1 text-white/50 hover:text-white transition-colors"
                 >
                   <X size={16} />
                 </button>
@@ -85,33 +85,38 @@ const SavedJobs = () => {
                   </div>
                   <div>
                     <h3 className="font-semibold text-lg">{job.title}</h3>
-                    <p className="text-neutral-400">{job.company}</p>
+                    <p className="text-white/50">{job.company}</p>
                   </div>
                 </div>
 
                 <div className="flex items-center space-x-2 mb-4">
-                  <MapPin size={14} className="text-neutral-400" />
-                  <span className="text-sm text-neutral-400">{job.location}</span>
+                  <MapPin size={14} className="text-white/50" />
+                  <span className="text-sm text-white/50">{job.location}</span>
                 </div>
 
                 <div className="flex flex-wrap gap-2 mb-4">
-                  <span className="px-2 py-1 bg-neutral-800 text-neutral-300 rounded text-xs">
+                  <span className="px-2 py-1 bg-white/10 text-white/60 rounded text-xs">
                     {job.type}
                   </span>
                   {job.salary && (
-                    <span className="px-2 py-1 bg-neutral-800 text-neutral-300 rounded text-xs">
+                    <span className="px-2 py-1 bg-white/10 text-white/60 rounded text-xs">
                       {job.salary}
+                    </span>
+                  )}
+                  {job.applyMethod !== 'external' && (
+                    <span className="inline-flex items-center text-purple-400 bg-purple-400/10 px-1.5 py-1 rounded text-[10px] font-semibold">
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 mr-0.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> Easy Apply
                     </span>
                   )}
                 </div>
 
-                <p className="text-sm text-neutral-300 mb-4 line-clamp-3">
+                <p className="text-sm text-white/60 mb-4 line-clamp-3">
                   {job.whatYouDo || job.description || 'No description available'}
                 </p>
 
                 <Link
                   to={`/open-roles/job/${job._id}`}
-                  className="w-full px-4 py-2 bg-white text-black rounded-lg hover:bg-neutral-200 transition-colors text-center block"
+                  className="w-full px-4 py-2 bg-white text-black rounded-lg hover:bg-white/90 transition-colors text-center block"
                 >
                   View Details
                 </Link>

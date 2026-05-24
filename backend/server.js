@@ -23,6 +23,9 @@ import universityRoutes from './routes/universityRoutes.js';
 import cleanupRoutes from './routes/cleanupRoutes.js';
 import recommendationRoute from './routes/recommendationRoute.js';
 import analyticsRoute from './routes/analyticsRoute.js';
+import skillGapRoutes from './routes/skillGapRoutes.js';
+import salaryInsightRoutes from './routes/salaryInsightRoutes.js';
+import timelineRoutes from './routes/timelineRoutes.js';
 import FileCleanupService from './services/fileCleanupService.js';
 
 dotenv.config();
@@ -85,6 +88,9 @@ app.use('/universities', universityRoutes);
 app.use('/cleanup', cleanupRoutes);
 app.use('/recommendations', recommendationRoute);
 app.use('/analytics', analyticsRoute);
+app.use('/skill-gap', skillGapRoutes);
+app.use('/salary-insights', salaryInsightRoutes);
+app.use('/timeline', timelineRoutes);
 
 app.use((error, req, res, next) => {
   console.error('Global error handler:', error);

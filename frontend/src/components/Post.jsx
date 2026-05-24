@@ -9,7 +9,7 @@ const Post = ({ post }) => {
         />
         <div>
           <p className="font-semibold">{post.user.name}</p>
-          <p className="text-sm text-gray-500">@{post.user.username}</p>
+          <p className="text-sm text-white/40">@{post.user.username}</p>
         </div>
       </div>
       <p className="mt-2">{post.content}</p>
